@@ -154,6 +154,11 @@
   .contrib a > span { color: var(--muted); }
   .contrib em { font-style: normal; font-size: 14px; color: var(--faint); white-space: nowrap; }
 
+  /* ---------- setup photo ---------- */
+  .setup { border-top: 1px solid var(--line); }
+  .setup img { width: 100%; height: auto; }
+  .setup figcaption { padding: 16px 40px 24px; border-top: 1px solid var(--line); color: var(--muted); }
+
   /* ---------- footer ---------- */
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 40px; border-top: 1px solid var(--line); }
 
@@ -173,6 +178,7 @@
     .card-body { padding: 22px 16px 28px; }
     .contrib a { grid-template-columns: 1fr auto; padding: 16px; }
     .contrib a > span { grid-column: 1 / -1; grid-row: 2; }
+    .setup figcaption { padding: 14px 16px 20px; }
     .foot { padding: 28px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -287,6 +293,14 @@
       <li><a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><b>Pardus Pen</b><span><span lang="en">Added the ellipse tool</span><span lang="tr">Elips aracını ekledim</span></span><em><span lang="en">In the project, Oct 2026</span><span lang="tr">Projede, Ekim 2026</span></em></a></li>
       <li><a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener"><b>Green Türkiye</b><span><span lang="en">Made projects cheaper and raised the spawn rate</span><span lang="tr">Projeleri ucuzlattım ve spawn oranını artırdım</span></span><em><span lang="en">Merged, Jun 2026</span><span lang="tr">Birleştirildi, Haziran 2026</span></em></a></li>
     </ul>
+  </section>
+
+  <section id="setup">
+    <h2 class="sec-title"><span lang="en">My setup</span><span lang="tr">Çalışma masam</span></h2>
+    <figure class="setup">
+      <img src="img/setup.webp" alt="My desk: an HP monitor with C code open in VS Code, next to an Excalibur laptop running Arch Linux" width="1600" height="900" loading="lazy">
+      <figcaption><span lang="en">My Excalibur laptop running Arch Linux with KDE Plasma, next to an HP monitor. On the monitor is the C code that gave me the hardest time so far, a palindrome checker.</span><span lang="tr">Arch Linux ve KDE Plasma çalışan Excalibur dizüstüm, yanında da bir HP monitör. Monitörde şimdiye kadar beni en çok zorlayan C kodum var, bir palindrom kontrolü.</span></figcaption>
+    </figure>
   </section>
 </main>
 
