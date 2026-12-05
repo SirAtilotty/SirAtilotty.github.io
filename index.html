@@ -147,7 +147,6 @@
              background-image: radial-gradient(var(--line-strong) 1px, transparent 1px); background-size: 16px 16px; }
   .preview > * { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .card:hover .preview > * { transform: scale(1.03); }
-  .preview svg { width: 100%; height: 100%; }
   .card-body { flex: 1; display: flex; flex-direction: column; padding: 24px 32px 32px; }
   .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; color: var(--ink-strong); }
   .card h3 em { font-style: normal; color: var(--app-ink); }
@@ -165,25 +164,16 @@
   .next p { color: var(--muted); max-width: 340px; }
   .next .btn { align-self: flex-start; margin-top: 6px; }
 
-  /* preview internals */
-  .s-ink { stroke: var(--ink); }
-  .f-bg { fill: var(--bg); } .f-ink { fill: var(--ink); } .f-faint { fill: var(--faint); } .f-sunken { fill: var(--bg-sunken); }
-  .svgtxt { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
-
-  .chat { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 7px; padding: 14px 18px; font-size: 12.5px; line-height: 1.35; }
-  .chat-top { display: flex; align-items: center; gap: 8px; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); margin-bottom: 4px; font-size: 10px; }
-  .chat-top i { width: 7px; height: 7px; border-radius: 50%; background: var(--app); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app) 30%, transparent); }
-  .msg { max-width: 72%; padding: 6px 11px; border: 1px solid var(--line-strong); background: var(--bg); }
-  .msg.out { align-self: flex-end; background: var(--invert-bg); color: var(--invert-fg); border-color: transparent; }
-  .voice { display: flex; align-items: center; gap: 2px; }
-  .voice b { font-family: var(--mono); font-size: 10px; margin-right: 6px; }
-  .voice span { width: 2px; background: var(--app); border-radius: 1px; }
-  .voice em { font-style: normal; font-family: var(--mono); font-size: 10px; margin-left: 6px; color: var(--muted); }
-
   /* real screenshots and recordings */
   .preview > img, .preview > video { width: 100%; height: 100%; object-fit: contain; }
   .preview.dark { background: #000; }
   .preview.rec { background: #313443; }
+  .preview.navy { background: #070c1f; }
+  .preview.logo { display: flex; align-items: center; justify-content: center; }
+  .logo > img { width: 28%; height: auto; }
+  .fade > img { position: absolute; inset: 0; animation: fade 9s infinite; }
+  .fade > img:first-child { opacity: 0; animation-delay: -4.5s; }
+  @keyframes fade { 0%, 47%, 100% { opacity: 1; } 50%, 97% { opacity: 0; } }
   .shots > img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 86%; max-height: 86%; opacity: 0; animation: 8s infinite; }
   .shots > img:nth-child(1) { animation-name: shot1; }
   .shots > img:nth-child(2) { animation-name: shot2; }
@@ -191,15 +181,6 @@
   @keyframes shot1 { 0%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
   @keyframes shot2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
   @keyframes shot3 { 0%, 43% { opacity: 0; } 45%, 98% { opacity: 1; } 100% { opacity: 0; } }
-
-  /* green türkiye: region map */
-  .tr-reg { stroke: var(--bg); stroke-width: 1.2; stroke-linejoin: round; opacity: .5; transition: opacity .3s; }
-  .card:hover .tr-reg { opacity: .65; }
-  .tr-reg.sel { opacity: 1 !important; stroke: var(--ink-strong); stroke-width: 1.5; animation: selpulse 2.4s ease-in-out infinite; }
-  @keyframes selpulse { 50% { filter: brightness(1.15); } }
-  .tr-lbl { font-family: var(--mono); font-size: 6.5px; letter-spacing: .08em; fill: #000; opacity: .6; pointer-events: none; }
-  .ring { fill: none; stroke: var(--ink-strong); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: ring 2s ease-out infinite; }
-  @keyframes ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
 
   /* ---------- stack grid ---------- */
   .cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
@@ -366,13 +347,8 @@
         <a class="card" data-reveal style="--app:#2fc8e8" href="https://github.com/SirAtilotty/ATICOM" target="_blank" rel="noopener">
           <span class="bar" aria-hidden="true"></span>
           <div class="card-head"><span class="hud num">02</span><p class="hud faint">Chat app</p></div>
-          <div class="preview" aria-hidden="true">
-            <div class="chat">
-              <div class="chat-top hud"><i></i>ATICOM · Invite only</div>
-              <div class="msg in">anyone up?</div>
-              <div class="msg out">yep, still compiling</div>
-              <div class="msg in voice"><b>▶</b><span style="height:6px"></span><span style="height:12px"></span><span style="height:8px"></span><span style="height:15px"></span><span style="height:10px"></span><span style="height:5px"></span><span style="height:13px"></span><span style="height:9px"></span><span style="height:14px"></span><span style="height:6px"></span><span style="height:11px"></span><span style="height:7px"></span><em>0:07</em></div>
-            </div>
+          <div class="preview logo" aria-hidden="true">
+            <img src="img/aticom.svg" alt="" width="512" height="512" loading="lazy">
           </div>
           <div class="card-body">
             <h3>ATI<em>COM</em></h3>
@@ -418,16 +394,9 @@
         <a class="card" data-reveal style="--app:#9bd34a" href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener">
           <span class="bar" aria-hidden="true"></span>
           <div class="card-head"><span class="hud num">05</span><p class="hud faint">Contributor · Game</p></div>
-          <div class="preview" aria-hidden="true">
-            <svg viewBox="0 0 320 200" id="tr-map">
-              <g id="tr-regions"></g>
-              <line x1="172" y1="33" x2="172" y2="62" class="s-ink" stroke-width="1" stroke-dasharray="2 2"/>
-              <circle cx="172" cy="66" r="3" class="ring"/>
-              <circle cx="172" cy="66" r="2.2" class="f-ink"/>
-              <rect x="107" y="14" width="130" height="19" class="f-ink"/>
-              <text x="172" y="26.5" text-anchor="middle" class="svgtxt f-bg">KARADENİZ · SELECTED</text>
-              <text x="14" y="193" class="svgtxt f-faint">7 REGIONS</text>
-            </svg>
+          <div class="preview navy fade" aria-hidden="true">
+            <img src="img/green-turkiye-map.webp" alt="" width="880" height="432" loading="lazy">
+            <img src="img/green-turkiye-menu.webp" alt="" width="623" height="524" loading="lazy">
           </div>
           <div class="card-body">
             <h3>Green <em>Türkiye</em></h3>
@@ -592,33 +561,6 @@
     ids.forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + cur); });
   }, { passive: true });
-
-  /* Türkiye's seven regions (simplified, lon/lat), Karadeniz selected */
-  var tr = document.getElementById("tr-regions");
-  if (tr) {
-    var P = function (p) { return (14 + (p[0] - 26) * 15.53).toFixed(1) + "," + (52 + (42 - p[1]) * 20).toFixed(1); };
-    var regions = [
-      { n: "MARMARA", c: "#7fb069", l: [28.6, 39.8], p: [[26.0,41.7],[28.0,42.0],[29.0,41.2],[30.5,41.2],[31.0,41.15],[30.6,40.25],[30.0,39.6],[28.5,39.3],[26.6,39.3],[26.1,39.5],[26.5,40.2],[26.2,40.6],[26.0,41.0]] },
-      { n: "EGE", c: "#b5c46a", l: [28.3, 38.2], p: [[26.6,39.3],[28.5,39.3],[30.0,39.6],[31.0,39.0],[30.8,38.0],[29.8,37.4],[29.3,36.4],[28.3,36.7],[27.3,37.0],[26.3,38.3],[26.7,39.0]] },
-      { n: "AKDENİZ", c: "#d9a441", l: [33.0, 36.85], p: [[29.3,36.4],[29.8,37.4],[30.8,38.0],[31.4,37.6],[32.5,37.2],[34.0,37.4],[35.5,37.8],[37.6,38.4],[37.5,37.9],[37.4,37.4],[36.7,36.8],[36.2,36.0],[35.8,36.7],[34.6,36.8],[33.5,36.2],[32.5,36.1],[30.5,36.3]] },
-      { n: "İÇ ANADOLU", c: "#c98a4b", l: [34.0, 38.8], p: [[30.0,39.6],[30.6,40.25],[31.8,40.4],[33.0,40.5],[34.5,39.9],[36.0,39.9],[38.3,40.0],[38.6,39.0],[37.6,38.4],[35.5,37.8],[34.0,37.4],[32.5,37.2],[31.4,37.6],[30.8,38.0],[31.0,39.0]] },
-      { n: "DOĞU", c: "#8a9a5b", l: [41.7, 39.3], p: [[38.3,40.0],[40.0,40.1],[42.0,40.6],[42.5,41.5],[43.5,41.1],[43.7,40.1],[44.8,39.7],[44.4,39.0],[44.2,38.0],[44.8,37.2],[42.9,37.15],[43.0,37.6],[42.0,38.2],[40.5,38.4],[39.0,38.2],[37.5,37.9],[37.6,38.4],[38.6,39.0]] },
-      { n: "G.DOĞU", c: "#b8734a", l: [39.9, 37.55], p: [[37.5,37.9],[39.0,38.2],[40.5,38.4],[42.0,38.2],[43.0,37.6],[42.9,37.15],[40.5,37.1],[38.5,36.8],[36.7,36.8],[37.4,37.4]] },
-      { n: "KARADENİZ", c: "#9bd34a", sel: true, p: [[31.0,41.15],[31.5,41.4],[33.5,42.0],[35.1,42.0],[36.3,41.4],[37.5,41.0],[39.7,41.0],[41.5,41.5],[42.5,41.5],[42.0,40.6],[40.0,40.1],[38.3,40.0],[36.0,39.9],[34.5,39.9],[33.0,40.5],[31.8,40.4],[30.6,40.25]] }
-    ];
-    var out = "";
-    regions.forEach(function (r) {
-      out += '<polygon class="tr-reg' + (r.sel ? ' sel' : '') + '" fill="' + (r.sel ? 'var(--app)' : r.c) + '" points="' + r.p.map(P).join(" ") + '"><title>' + r.n + '</title></polygon>';
-    });
-    var sea = P([28.2, 40.72]).split(",");
-    out += '<ellipse cx="' + sea[0] + '" cy="' + sea[1] + '" rx="17" ry="4.5" class="f-sunken"/>';
-    regions.forEach(function (r) {
-      if (r.sel) return;
-      var q = P(r.l).split(",");
-      out += '<text class="tr-lbl" text-anchor="middle" x="' + q[0] + '" y="' + q[1] + '">' + r.n + '</text>';
-    });
-    tr.innerHTML = out;
-  }
 
   /* hero dot field */
   var cv = document.getElementById("dots"), ctx = cv.getContext("2d");
