@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Atilla İlhan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/236013363?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&text=%E2%B3%8A&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var r = document.documentElement, l = null;
+    try { var t = localStorage.getItem("atilla-theme"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {}
+    try { l = localStorage.getItem("atilla-lang"); } catch (e) {}
+    if (l !== "tr" && l !== "en") l = /^tr\b/i.test(navigator.language || "") ? "tr" : "en";
+    r.lang = l;
+  })();
+</script>
+<style>
+  /* same colors as index.html */
+  :root { --bg: #f2f1ee; --ink: #1d1d1b; --ink-strong: #0b0b0c; --muted: #5c5b57; --line-strong: #b5b2aa; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0b0b0c; --ink: #e6e5e1; --ink-strong: #ffffff; --muted: #a3a29d; --line-strong: #3b3b40; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #0b0b0c; --ink: #e6e5e1; --ink-strong: #ffffff; --muted: #a3a29d; --line-strong: #3b3b40; color-scheme: dark; }
+  :root[lang="tr"] [lang="en"], :root[lang="en"] [lang="tr"] { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+         background: var(--bg); color: var(--ink); font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans Coptic", sans-serif; }
+  .code { font-family: "Archivo", system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: clamp(4rem, 18vw, 8rem); line-height: 1; color: var(--ink-strong); }
+  .cat { font-size: 1.6rem; color: var(--muted); }
+  h1 { margin-top: 8px; font-size: 1.25rem; font-weight: 600; color: var(--ink-strong); }
+  a { margin-top: 4px; color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { color: var(--ink-strong); text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+  <p class="code">404</p>
+  <p class="cat" aria-hidden="true">₍^. .^₎Ⳋ</p>
+  <h1><span lang="en">This page doesn't exist.</span><span lang="tr">Böyle bir sayfa yok.</span></h1>
+  <a href="/"><span lang="en">Back to the home page</span><span lang="tr">Ana sayfaya dön</span></a>
+</body>
+</html>

@@ -18,8 +18,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&text=%E2%B3%8A&display=swap" rel="stylesheet">
 <script>
   (function () {
-    try { var t = localStorage.getItem("atilla-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
-    document.documentElement.classList.add("js");
+    var r = document.documentElement, l = null;
+    try { var t = localStorage.getItem("atilla-theme"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {}
+    try { l = localStorage.getItem("atilla-lang"); } catch (e) {}
+    if (l !== "tr" && l !== "en") l = /^tr\b/i.test(navigator.language || "") ? "tr" : "en";
+    r.lang = l;
+    r.classList.add("js");
   })();
 </script>
 <style>
@@ -47,6 +51,8 @@
     --accent: #7aa2f7; --invert-bg: #f2f1ee; --invert-fg: #0b0b0c;
     color-scheme: dark;
   }
+  /* every text exists in both languages; show the one that matches <html lang> */
+  :root[lang="tr"] [lang="en"], :root[lang="en"] [lang="tr"] { display: none !important; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
@@ -67,7 +73,7 @@
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 20px; }
   .brand img { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); }
   .brand b { font-family: var(--display); font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: .02em; }
-  .icon-btn { width: 52px; display: flex; align-items: center; justify-content: center; border: 0; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+  .icon-btn { width: 52px; display: flex; align-items: center; justify-content: center; border: 0; border-left: 1px solid var(--line); background: none; color: var(--muted); font: 600 13px var(--body); cursor: pointer; }
   .icon-btn:hover { background: var(--invert-bg); color: var(--invert-fg); }
   .icon-btn svg { width: 16px; height: 16px; }
   .gh { display: flex; align-items: center; gap: 8px; padding: 0 22px; font-weight: 600; font-size: 14px; background: var(--invert-bg); color: var(--invert-fg); transition: opacity .15s; }
@@ -95,6 +101,7 @@
   .card { --app-ink: color-mix(in srgb, var(--app) 62%, var(--ink-strong)); position: relative; display: flex; flex-direction: column; background: var(--bg); }
   .card .bar { position: absolute; inset: 0 0 auto; height: 2px; background: var(--app); transform: scaleX(0); transform-origin: left; transition: transform .3s; z-index: 2; }
   .card:hover .bar { transform: scaleX(1); }
+  .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* makes the whole card clickable */
   .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-sunken);
              background-image: radial-gradient(var(--line-strong) 1px, transparent 1px); background-size: 16px 16px; }
   .preview > * { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -111,6 +118,10 @@
   .explore svg { width: 14px; height: 14px; transition: transform .2s; }
   .card:hover .explore { color: var(--ink); }
   .card:hover .explore svg { transform: translate(2px, -2px); }
+  .listen { position: absolute; top: 14px; left: 14px; z-index: 3; display: flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 600 13px/1 var(--body); cursor: pointer; }
+  .listen:hover { background: rgba(0,0,0,.8); }
+  .listen::before { content: "▶"; font-size: 10px; }
+  .listen[aria-pressed="true"]::before { content: "■"; }
 
   /* real screenshots and recordings */
   .preview > img, .preview > video { width: 100%; height: 100%; object-fit: contain; }
@@ -134,7 +145,7 @@
   .contrib a { display: grid; grid-template-columns: 160px 1fr auto; gap: 4px 24px; align-items: baseline; padding: 18px 40px; transition: background .15s; }
   .contrib a:hover { background: var(--bg-sunken); }
   .contrib b { font-weight: 600; color: var(--ink-strong); }
-  .contrib span { color: var(--muted); }
+  .contrib a > span { color: var(--muted); }
   .contrib em { font-style: normal; font-size: 14px; color: var(--faint); white-space: nowrap; }
 
   /* ---------- footer ---------- */
@@ -155,7 +166,7 @@
     .lineup { grid-template-columns: 1fr; }
     .card-body { padding: 22px 16px 28px; }
     .contrib a { grid-template-columns: 1fr auto; padding: 16px; }
-    .contrib span { grid-column: 1 / -1; grid-row: 2; }
+    .contrib a > span { grid-column: 1 / -1; grid-row: 2; }
     .foot { padding: 28px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -174,6 +185,7 @@
       <b>ATILLA</b>
     </a>
     <div class="nav-r">
+      <button class="icon-btn" id="lang" type="button"><span lang="en" title="Türkçe">TR</span><span lang="tr" title="English">EN</span></button>
       <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -190,14 +202,14 @@
   <section class="about">
     <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="88" height="88">
     <div>
-      <h1>Hi, I'm Atilla.</h1>
-      <p>Just an ordinary high school student who's in love with coding. I only know Java, and I'm trying to learn C ₍^. .^₎Ⳋ</p>
-      <p>From Türkiye. I use Arch Linux, and I tinker with a Raspberry Pi 5 at home.</p>
+      <h1><span lang="en">Hi, I'm Atilla.</span><span lang="tr">Merhaba, ben Atilla.</span></h1>
+      <p><span lang="en">Just an ordinary high school student who's in love with coding. I only know Java, and I'm trying to learn C ₍^. .^₎Ⳋ</span><span lang="tr">Sadece Java bilen ve C öğrenmeye çalışan, kodlamaya aşık sıradan bir lise öğrencisi ₍^. .^₎Ⳋ</span></p>
+      <p><span lang="en">From Türkiye. I use Arch Linux, and I tinker with a Raspberry Pi 5 at home.</span><span lang="tr">Türkiye'denim. Arch Linux kullanıyorum, evde de bir Raspberry Pi 5 ile uğraşıyorum.</span></p>
     </div>
   </section>
 
   <section id="projects">
-    <h2 class="sec-title">Projects</h2>
+    <h2 class="sec-title"><span lang="en">Projects</span><span lang="tr">Projeler</span></h2>
     <div class="lineup">
       <!-- Pardus Pen -->
       <a class="card" data-reveal style="--app:#ff8a3d" href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener">
@@ -207,25 +219,26 @@
         </div>
         <div class="card-body">
           <h3>Pardus <em>Pen</em></h3>
-          <p>The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer took my commit into the project and tweaked it a bit afterwards.</p>
-          <div class="tags"><span class="tag hl">Commit in Pardus Pen</span><span class="tag">C++</span><span class="tag">Qt6</span></div>
-          <span class="explore">See my commit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <p><span lang="en">The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer took my commit into the project and tweaked it a bit afterwards.</span><span lang="tr">Okullardaki akıllı tahtaların çizim aracı. Daire, dikdörtgen ve üçgen vardı ama elips yoktu, ben de kendi simgesi ve <code>Alt+A</code> kısayoluyla bir elips aracı ekledim. Projenin bakımcısı commit'imi projeye aldı, sonra üstünde biraz değişiklik yaptı.</span></p>
+          <div class="tags"><span class="tag hl"><span lang="en">Commit in Pardus Pen</span><span lang="tr">Projede commit'im var</span></span><span class="tag">C++</span><span class="tag">Qt6</span></div>
+          <span class="explore"><span lang="en">See my commit</span><span lang="tr">Commit'ime bak</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
         </div>
       </a>
 
-      <!-- Image2Spectrogram -->
-      <a class="card" data-reveal style="--app:#a77bff" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">
+      <!-- Image2Spectrogram: a div with a stretched link, so the Listen button isn't inside a link -->
+      <div class="card" data-reveal style="--app:#a77bff">
         <span class="bar" aria-hidden="true"></span>
-        <div class="preview rec" aria-hidden="true">
-          <video src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline></video>
+        <div class="preview rec">
+          <video id="spec" src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline aria-hidden="true"></video>
         </div>
+        <button class="listen" id="listen" type="button" aria-pressed="false"><span lang="en">Listen</span><span lang="tr">Dinle</span></button>
         <div class="card-body">
-          <h3>Image2<em>Spectrogram</em></h3>
-          <p>Turns a picture into a <code>.wav</code> file. If you play it, it just sounds like weird beeps. Open it in a spectrogram view, like the one in Audacity, and the picture is there.</p>
-          <div class="tags"><span class="tag hl">CLI</span><span class="tag">Python</span><span class="tag">NumPy</span></div>
-          <span class="explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <h3><a class="stretch" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">Image2<em>Spectrogram</em></a></h3>
+          <p><span lang="en">Turns a picture into a <code>.wav</code> file. If you play it, it just sounds like weird beeps. Open it in a spectrogram view, like the one in Audacity, and the picture is there.</span><span lang="tr">Bir resmi <code>.wav</code> dosyasına çeviriyor. Dinleyince sadece garip bipler duyuyorsun. Audacity'deki gibi bir spektrogram görünümünde açınca resim ortaya çıkıyor.</span></p>
+          <div class="tags"><span class="tag hl"><span lang="en">CLI</span><span lang="tr">Komut satırı</span></span><span class="tag">Python</span><span class="tag">NumPy</span></div>
+          <span class="explore"><span lang="en">View on GitHub</span><span lang="tr">GitHub'da gör</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
         </div>
-      </a>
+      </div>
 
       <!-- Hypixel Status Checker -->
       <a class="card" data-reveal style="--app:#4fd06a" href="https://github.com/SirAtilotty/HypixelStatusChecker" target="_blank" rel="noopener">
@@ -237,9 +250,9 @@
         </div>
         <div class="card-body">
           <h3>Hypixel <em>Status</em></h3>
-          <p>Type a Minecraft username and it tells you if that player is online on Hypixel right now, and if they are, which game they're in and what rank they have.</p>
-          <div class="tags"><span class="tag hl">Desktop GUI</span><span class="tag">Java</span><span class="tag">Hypixel API</span></div>
-          <span class="explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <p><span lang="en">Type a Minecraft username and it tells you if that player is online on Hypixel right now, and if they are, which game they're in and what rank they have.</span><span lang="tr">Bir Minecraft kullanıcı adı yazıyorsun, o oyuncunun şu an Hypixel'de olup olmadığını söylüyor. Oyundaysa hangi oyunda olduğunu ve rütbesini de gösteriyor.</span></p>
+          <div class="tags"><span class="tag hl"><span lang="en">Desktop GUI</span><span lang="tr">Masaüstü uygulaması</span></span><span class="tag">Java</span><span class="tag">Hypixel API</span></div>
+          <span class="explore"><span lang="en">View on GitHub</span><span lang="tr">GitHub'da gör</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
         </div>
       </a>
 
@@ -252,27 +265,27 @@
         </div>
         <div class="card-body">
           <h3>Green <em>Türkiye</em></h3>
-          <p>A strategy game about environmental problems, started by my friend ahmojunior. You pick a region and try to fix what's going wrong there. I helped build parts of it.</p>
-          <div class="tags"><span class="tag hl">Play in browser</span><span class="tag">TypeScript</span><span class="tag">React</span></div>
-          <span class="explore">Play it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <p><span lang="en">A strategy game about environmental problems, started by my friend ahmojunior. You pick a region and try to fix what's going wrong there. I helped build parts of it.</span><span lang="tr">Arkadaşım ahmojunior'ın başlattığı, çevre sorunları üzerine bir strateji oyunu. Bir bölge seçip oradaki sorunları çözmeye çalışıyorsun. Bazı kısımlarını yapmaya yardım ettim.</span></p>
+          <div class="tags"><span class="tag hl"><span lang="en">Play in browser</span><span lang="tr">Tarayıcıda oyna</span></span><span class="tag">TypeScript</span><span class="tag">React</span></div>
+          <span class="explore"><span lang="en">Play it</span><span lang="tr">Oyna</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
         </div>
       </a>
     </div>
   </section>
 
   <section id="contributions">
-    <h2 class="sec-title">Open source contributions</h2>
+    <h2 class="sec-title"><span lang="en">Open source contributions</span><span lang="tr">Açık kaynak katkılarım</span></h2>
     <ul class="contrib">
-      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/4" target="_blank" rel="noopener"><b>Green Türkiye</b><span>Two projects for every region, a letter at the end of each project, and life around finished projects on the map</span><em>Merged, Dec 2026</em></a></li>
-      <li><a href="https://github.com/archlinux/archinstall/pull/4852" target="_blank" rel="noopener"><b>archinstall</b><span>Updated the Turkish translation of Arch Linux's installer</span><em>Waiting for review</em></a></li>
-      <li><a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><b>Pardus Pen</b><span>Added the ellipse tool</span><em>In the project, Oct 2026</em></a></li>
-      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener"><b>Green Türkiye</b><span>Made projects cheaper and raised the spawn rate</span><em>Merged, Jun 2026</em></a></li>
+      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/4" target="_blank" rel="noopener"><b>Green Türkiye</b><span><span lang="en">Two projects for every region, a letter at the end of each project, and life around finished projects on the map</span><span lang="tr">Her bölgeye iki proje, her projenin sonunda bir mektup ve haritada biten projelerin çevresinde canlılık</span></span><em><span lang="en">Merged, Dec 2026</span><span lang="tr">Birleştirildi, Aralık 2026</span></em></a></li>
+      <li><a href="https://github.com/archlinux/archinstall/pull/4852" target="_blank" rel="noopener"><b>archinstall</b><span><span lang="en">Updated the Turkish translation of Arch Linux's installer</span><span lang="tr">Arch Linux kurulum aracının Türkçe çevirisini güncelledim</span></span><em><span lang="en">Waiting for review</span><span lang="tr">İnceleme bekliyor</span></em></a></li>
+      <li><a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><b>Pardus Pen</b><span><span lang="en">Added the ellipse tool</span><span lang="tr">Elips aracını ekledim</span></span><em><span lang="en">In the project, Oct 2026</span><span lang="tr">Projede, Ekim 2026</span></em></a></li>
+      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener"><b>Green Türkiye</b><span><span lang="en">Made projects cheaper and raised the spawn rate</span><span lang="tr">Projeleri ucuzlattım ve spawn oranını artırdım</span></span><em><span lang="en">Merged, Jun 2026</span><span lang="tr">Birleştirildi, Haziran 2026</span></em></a></li>
     </ul>
   </section>
 </main>
 
 <footer class="frame foot">
-  <p>Say hi at <a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a>, or find me on <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p><span lang="en">Say hi at <a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a>, or find me on <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>.</span><span lang="tr">Bana <a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a> adresinden yazabilir ya da <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>'da bulabilirsin.</span></p>
   <p class="faint">© <span id="yr"></span> Atilla İlhan</p>
 </footer>
 
@@ -283,7 +296,11 @@
   document.getElementById("yr").textContent = new Date().getFullYear();
   if (still) document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
 
-  /* theme toggle */
+  /* language and theme toggles */
+  document.getElementById("lang").addEventListener("click", function () {
+    root.lang = root.lang === "tr" ? "en" : "tr";
+    try { localStorage.setItem("atilla-lang", root.lang); } catch (e) {}
+  });
   function isDark() {
     var t = root.getAttribute("data-theme");
     return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -294,12 +311,26 @@
     try { localStorage.setItem("atilla-theme", next); } catch (e) {}
   });
 
+  /* Image2Spectrogram: play the recording once with sound, then go back to the silent loop */
+  var spec = document.getElementById("spec"), listen = document.getElementById("listen");
+  function quiet() {
+    spec.muted = true; spec.loop = true; listen.setAttribute("aria-pressed", "false");
+    if (!still) spec.play();
+  }
+  listen.addEventListener("click", function () {
+    if (!spec.muted) return quiet();
+    spec.muted = false; spec.loop = false; spec.currentTime = 1.5; // the beeps start at about 1.9 s
+    listen.setAttribute("aria-pressed", "true");
+    spec.play();
+  });
+  spec.addEventListener("ended", quiet);
+
   /* reveal on scroll */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll("[data-reveal]").forEach(function (el, i) {
-    el.style.transitionDelay = (i % 3) * 70 + "ms";
+    el.style.transitionDelay = (i % 2) * 70 + "ms";
     io.observe(el);
   });
 })();
