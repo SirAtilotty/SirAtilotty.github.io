@@ -128,6 +128,15 @@
   @keyframes shot2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
   @keyframes shot3 { 0%, 43% { opacity: 0; } 45%, 98% { opacity: 1; } 100% { opacity: 0; } }
 
+  /* ---------- contributions ---------- */
+  .contrib { list-style: none; border-top: 1px solid var(--line); }
+  .contrib li + li { border-top: 1px solid var(--line); }
+  .contrib a { display: grid; grid-template-columns: 160px 1fr auto; gap: 4px 24px; align-items: baseline; padding: 18px 40px; transition: background .15s; }
+  .contrib a:hover { background: var(--bg-sunken); }
+  .contrib b { font-weight: 600; color: var(--ink-strong); }
+  .contrib span { color: var(--muted); }
+  .contrib em { font-style: normal; font-size: 14px; color: var(--faint); white-space: nowrap; }
+
   /* ---------- footer ---------- */
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 40px; border-top: 1px solid var(--line); }
 
@@ -145,6 +154,8 @@
     .sec-title { padding: 32px 16px 20px; }
     .lineup { grid-template-columns: 1fr; }
     .card-body { padding: 22px 16px 28px; }
+    .contrib a { grid-template-columns: 1fr auto; padding: 16px; }
+    .contrib span { grid-column: 1 / -1; grid-row: 2; }
     .foot { padding: 28px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -192,7 +203,7 @@
       <a class="card" data-reveal style="--app:#ff8a3d" href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener">
         <span class="bar" aria-hidden="true"></span>
         <div class="preview dark" aria-hidden="true">
-          <img src="img/pardus-pen.png" alt="" width="880" height="478" loading="lazy">
+          <video src="img/pardus-pen.mp4" poster="img/pardus-pen-poster.webp" width="1022" height="600" autoplay muted loop playsinline></video>
         </div>
         <div class="card-body">
           <h3>Pardus <em>Pen</em></h3>
@@ -247,6 +258,16 @@
         </div>
       </a>
     </div>
+  </section>
+
+  <section id="contributions">
+    <h2 class="sec-title">Open source contributions</h2>
+    <ul class="contrib">
+      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/4" target="_blank" rel="noopener"><b>Green Türkiye</b><span>Two projects for every region, a letter at the end of each project, and life around finished projects on the map</span><em>Merged, Dec 2026</em></a></li>
+      <li><a href="https://github.com/archlinux/archinstall/pull/4852" target="_blank" rel="noopener"><b>archinstall</b><span>Updated the Turkish translation of Arch Linux's installer</span><em>Waiting for review</em></a></li>
+      <li><a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><b>Pardus Pen</b><span>Added the ellipse tool</span><em>In the project, Oct 2026</em></a></li>
+      <li><a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener"><b>Green Türkiye</b><span>Made projects cheaper and raised the spawn rate</span><em>Merged, Jun 2026</em></a></li>
+    </ul>
   </section>
 </main>
 
