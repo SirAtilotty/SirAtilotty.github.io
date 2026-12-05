@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atilla İlhan</title>
-<meta name="description" content="High school student from Türkiye who builds small tools and contributes to open source.">
+<meta name="description" content="An ordinary high school student from Türkiye who's in love with coding.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Atilla İlhan">
-<meta property="og:description" content="High school student from Türkiye who builds small tools and contributes to open source.">
+<meta property="og:description" content="An ordinary high school student from Türkiye who's in love with coding.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/236013363?v=4">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/236013363?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- only the 𐔌 in the intro: most phones and Windows have no font for it -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Elbasan&text=%F0%90%94%8C&display=swap" rel="stylesheet">
 <script>
   (function () {
     try { var t = localStorage.getItem("atilla-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -26,9 +28,8 @@
     --muted: #5c5b57; --faint: #8e8c86; --line: #d8d6cf; --line-strong: #b5b2aa;
     --accent: #2f55e4; --invert-bg: #0b0b0c; --invert-fg: #f2f1ee;
     --display: "Archivo", system-ui, sans-serif;
-    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
-    --serif: "Instrument Serif", Georgia, serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans Elbasan", sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", monospace;
     --nav: 56px;
     color-scheme: light;
   }
@@ -48,50 +49,30 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 44px); }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
   body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   img, svg { display: block; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ::selection { background: var(--invert-bg); color: var(--invert-fg); }
-
-  .hud { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; line-height: 1.4; }
-  .faint { color: var(--faint); }
   .muted { color: var(--muted); }
-  .accent { color: var(--accent); }
-  .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 48px; padding: 0 24px; font-family: var(--mono); font-weight: 700; font-size: 11px;
-    text-transform: uppercase; letter-spacing: .12em; white-space: nowrap;
-    border: 1px solid transparent; transition: opacity .15s, background .15s, color .15s, border-color .15s;
-  }
-  .btn svg { width: 16px; height: 16px; flex: none; }
-  .btn-solid { background: var(--invert-bg); color: var(--invert-fg); }
-  .btn-solid:hover { opacity: .82; }
-  .btn-line { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
-  .btn-line:hover { background: var(--invert-bg); color: var(--invert-fg); border-color: transparent; }
-  .btn-sm { height: 36px; padding: 0 16px; }
+  .faint { color: var(--faint); }
+  .about a, .foot a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .about a:hover, .foot a:hover { color: var(--ink-strong); text-decoration-color: currentColor; }
 
   /* ---------- nav ---------- */
   .nav { position: sticky; top: 0; z-index: 50; height: var(--nav); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .nav-in { display: flex; justify-content: space-between; align-items: stretch; height: 100%; }
-  .nav-l, .nav-r { display: flex; align-items: stretch; }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 20px; border-right: 1px solid var(--line); }
+  .nav-r { display: flex; align-items: stretch; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 20px; }
   .brand img { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); }
   .brand b { font-family: var(--display); font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: .02em; }
-  .nav-links { display: flex; align-items: stretch; list-style: none; }
-  .nav-links li { display: flex; }
-  .nav-links a { display: flex; align-items: center; padding: 0 10px; color: var(--muted); }
-  .nav-links a span { padding: 3px 7px; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover span, .nav-links a.on span { background: var(--invert-bg); color: var(--invert-fg); }
   .icon-btn { width: 52px; display: flex; align-items: center; justify-content: center; border: 0; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
   .icon-btn:hover { background: var(--invert-bg); color: var(--invert-fg); }
   .icon-btn svg { width: 16px; height: 16px; }
-  .nav .btn { height: 100%; border-left: 1px solid var(--line); padding: 0 22px; }
+  .gh { display: flex; align-items: center; gap: 8px; padding: 0 22px; font-weight: 600; font-size: 14px; background: var(--invert-bg); color: var(--invert-fg); transition: opacity .15s; }
+  .gh:hover { opacity: .82; }
+  .gh svg { width: 16px; height: 16px; }
   .sun { display: none; }
   :root[data-theme="dark"] .sun { display: block; }
   :root[data-theme="dark"] .moon { display: none; }
@@ -100,77 +81,42 @@
     :root:not([data-theme="light"]) .moon { display: none; }
   }
 
-  /* ---------- hero ---------- */
-  .hero { position: relative; min-height: calc(100svh - var(--nav)); display: flex; overflow: hidden; }
-  #dots { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-in { position: relative; z-index: 2; margin: auto; width: 100%; max-width: 720px; padding: 96px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
-  .hero-in a, .hero-in button { pointer-events: auto; }
-  .scrim { position: absolute; inset: -80px -120px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent), transparent); z-index: -1; }
-  .prompt { color: var(--muted); margin-bottom: 22px; text-transform: none; letter-spacing: .02em; font-size: 13px; }
-  .prompt b { color: var(--accent); font-weight: 500; }
-  .wm-box { width: 100%; container-type: inline-size; }
-  .wm { font-family: var(--display); font-stretch: 125%; font-weight: 750; font-size: 21cqw; line-height: .9; color: var(--ink-strong); white-space: nowrap; letter-spacing: -.01em;
-        text-shadow: 0 0 .6vw color-mix(in srgb, var(--bg) 90%, transparent), 0 .3vw 3vw color-mix(in srgb, var(--bg) 70%, transparent); }
-  .wm span { display: inline-block; }
-  .js .wm span { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(35%) scaleY(1.2); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-  .hero h1 { margin-top: 30px; font-family: var(--display); font-weight: 500; font-size: clamp(1.75rem, 4.4vw, 2.4rem); line-height: 1.05; letter-spacing: -.03em; color: var(--ink-strong); }
-  .hero .lede { margin-top: 16px; max-width: 470px; font-size: 1.1rem; color: var(--muted); }
-  .hero .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  .typed { margin-top: 18px; min-height: 1.4em; color: var(--muted); text-transform: none; letter-spacing: .04em; font-size: 12px; }
-  .typed .cur { display: inline-block; width: .6em; height: 1.05em; background: var(--accent); vertical-align: -.18em; margin-left: 3px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .meta { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; color: var(--faint); }
-  .meta a { display: inline-flex; align-items: center; gap: 6px; }
-  .meta a:hover { color: var(--ink); }
-  .meta svg { width: 14px; height: 14px; }
+  /* ---------- page ---------- */
+  .frame { max-width: 1280px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .about { display: flex; gap: 28px; align-items: flex-start; padding: 72px 40px 64px; }
+  .about > img { width: 88px; height: 88px; flex: none; border-radius: 50%; border: 1px solid var(--line-strong); }
+  .about h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink-strong); }
+  .about p { margin-top: 14px; max-width: 620px; font-size: 1.15rem; }
+  .about p + p { margin-top: 8px; font-size: 1rem; color: var(--muted); }
+  .sec-title { padding: 40px 40px 24px; border-top: 1px solid var(--line); font-family: var(--display); font-weight: 600; font-size: 1.6rem; letter-spacing: -.01em; color: var(--ink-strong); }
 
-  /* ---------- frame + sections ---------- */
-  .frame { position: relative; max-width: 1280px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .sec { position: relative; border-top: 1px solid var(--line); }
-  .tick { position: absolute; top: -5px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--line-strong); z-index: 31; }
-  .tick.l { left: -5px; } .tick.r { right: -5px; }
-  .eyebrow { position: sticky; top: var(--nav); z-index: 30; display: flex; justify-content: space-between; gap: 16px; padding: 12px 40px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .eyebrow .slash { margin: 0 8px; color: var(--faint); }
-  .intro { padding: 80px 40px; }
-  .intro h2, .big { font-family: var(--display); font-weight: 500; font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; letter-spacing: -.035em; color: var(--ink-strong); max-width: 780px; }
-  .intro p { margin-top: 20px; max-width: 560px; font-size: 1.1rem; color: var(--muted); }
-
-  /* ---------- project lineup ---------- */
-  .lineup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+  /* ---------- project cards ---------- */
+  .lineup { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
   .card { --app-ink: color-mix(in srgb, var(--app) 62%, var(--ink-strong)); position: relative; display: flex; flex-direction: column; background: var(--bg); }
   .card .bar { position: absolute; inset: 0 0 auto; height: 2px; background: var(--app); transform: scaleX(0); transform-origin: left; transition: transform .3s; z-index: 2; }
   .card:hover .bar { transform: scaleX(1); }
-  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
-  .num { background: var(--app); color: #000; font-weight: 700; padding: 4px 8px; }
   .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-sunken);
              background-image: radial-gradient(var(--line-strong) 1px, transparent 1px); background-size: 16px 16px; }
   .preview > * { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .card:hover .preview > * { transform: scale(1.03); }
   .card-body { flex: 1; display: flex; flex-direction: column; padding: 24px 32px 32px; }
-  .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; color: var(--ink-strong); }
+  .card h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; color: var(--ink-strong); }
   .card h3 em { font-style: normal; color: var(--app-ink); }
   .card p { margin-top: 12px; color: var(--muted); }
   .card code { font-family: var(--mono); font-size: .88em; color: var(--ink); background: var(--bg-sunken); border: 1px solid var(--line); padding: 0 4px; }
-  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-family: var(--mono); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; padding: 1px 6px; border: 1px solid var(--line); background: var(--bg-sunken); color: var(--muted); }
+  .tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 13px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-sunken); color: var(--muted); }
   .tag.hl { color: var(--app-ink); }
-  .explore { margin-top: auto; padding-top: 24px; display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .explore { margin-top: auto; padding-top: 22px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
   .explore svg { width: 14px; height: 14px; transition: transform .2s; }
   .card:hover .explore { color: var(--ink); }
   .card:hover .explore svg { transform: translate(2px, -2px); }
-  .next { background: var(--bg); padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
-  .next h3 { font-family: var(--display); font-weight: 500; font-size: 1.9rem; line-height: 1.05; letter-spacing: -.03em; color: var(--ink-strong); }
-  .next p { color: var(--muted); max-width: 340px; }
-  .next .btn { align-self: flex-start; margin-top: 6px; }
 
   /* real screenshots and recordings */
   .preview > img, .preview > video { width: 100%; height: 100%; object-fit: contain; }
   .preview.dark { background: #000; }
   .preview.rec { background: #313443; }
   .preview.navy { background: #070c1f; }
-  .preview.logo { display: flex; align-items: center; justify-content: center; }
-  .logo > img { width: 28%; height: auto; }
   .fade > img { position: absolute; inset: 0; animation: fade 9s infinite; }
   .fade > img:first-child { opacity: 0; animation-delay: -4.5s; }
   @keyframes fade { 0%, 47%, 100% { opacity: 1; } 50%, 97% { opacity: 0; } }
@@ -182,66 +128,24 @@
   @keyframes shot2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
   @keyframes shot3 { 0%, 43% { opacity: 0; } 45%, 98% { opacity: 1; } 100% { opacity: 0; } }
 
-  /* ---------- stack grid ---------- */
-  .cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-  .cell { background: var(--bg); padding: 28px 32px; }
-  .cell.wide { grid-column: span 2; }
-  .cell-top { display: flex; justify-content: space-between; align-items: center; }
-  .glyph { min-width: 44px; height: 40px; padding: 0 8px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 500; }
-  .cell h3 { margin-top: 22px; font-family: var(--display); font-weight: 500; font-size: 1.45rem; letter-spacing: -.02em; color: var(--ink-strong); }
-  .cell p { margin-top: 4px; color: var(--muted); }
-
-  /* ---------- quote band + start ---------- */
-  .band { background: var(--bg-sunken); padding: 104px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .band .big { margin-top: 24px; text-wrap: balance; }
-  .band p { margin-top: 20px; max-width: 520px; font-size: 1.1rem; color: var(--muted); }
-  .start { padding: 120px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .start .big { margin-top: 24px; font-size: clamp(2.8rem, 8vw, 4.8rem); line-height: .98; letter-spacing: -.04em; }
-  .start p { margin-top: 24px; max-width: 500px; font-size: 1.1rem; color: var(--muted); }
-  .start .btn { margin-top: 40px; }
-
   /* ---------- footer ---------- */
-  footer { border-top: 1px solid var(--line); }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--line); }
-  .foot > * { background: var(--bg); padding: 32px; }
-  .foot .me { padding: 40px; }
-  .foot .me img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); }
-  .foot .me p { margin-top: 16px; max-width: 300px; color: var(--muted); }
-  .foot ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .foot ul a { color: var(--muted); }
-  .foot ul a:hover { color: var(--ink); }
-  .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 40px; border-top: 1px solid var(--line); color: var(--faint); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 40px; border-top: 1px solid var(--line); }
 
   /* ---------- reveal ---------- */
   .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
   .js [data-reveal].in { opacity: 1; transform: none; }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 1000px) {
-    .lineup { grid-template-columns: repeat(2, 1fr); }
-    .cells { grid-template-columns: repeat(2, 1fr); }
-  }
   @media (max-width: 760px) {
-    .nav-links, .nav .btn-label { display: none; }
-    .nav .btn { padding: 0 18px; }
-    .eyebrow, .intro, .band { padding-left: 16px; padding-right: 16px; }
-    .eyebrow .hide-sm { display: none; }
-    .intro { padding-top: 56px; padding-bottom: 56px; }
-    .lineup { grid-template-columns: 1fr; }
-    .card-head { padding: 12px 16px; }
-    .card-body, .next { padding: 22px 16px 28px; }
-    .cells { grid-template-columns: 1fr 1fr; }
-    .cell { padding: 22px 16px; }
-    .cell.wide { grid-column: span 2; }
-    .band { padding-top: 72px; padding-bottom: 72px; }
-    .start { padding: 80px 16px; }
-    .foot { grid-template-columns: 1fr 1fr; }
-    .foot .me { grid-column: span 2; padding: 28px 16px; }
-    .foot > * { padding: 24px 16px; }
-    .foot-bar { padding: 16px; }
     .brand { padding: 0 16px; }
-    .hero-in { padding: 72px 16px; }
-    .btn { height: 46px; }
+    .gh { padding: 0 18px; }
+    .gh span { display: none; }
+    .about { flex-direction: column; gap: 20px; padding: 48px 16px 40px; }
+    .about > img { width: 72px; height: 72px; }
+    .sec-title { padding: 32px 16px 20px; }
+    .lineup { grid-template-columns: 1fr; }
+    .card-body { padding: 22px 16px 28px; }
+    .foot { padding: 28px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -254,260 +158,101 @@
 
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
-    <div class="nav-l">
-      <a class="brand" href="#top" aria-label="Atilla İlhan, home">
-        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="26" height="26">
-        <b>ATILLA</b>
-      </a>
-      <ul class="nav-links hud">
-        <li><a class="on" href="#top"><span>Home</span></a></li>
-        <li><a href="#projects"><span>Projects</span></a></li>
-        <li><a href="#stack"><span>Stack</span></a></li>
-      </ul>
-    </div>
+    <a class="brand" href="#top" aria-label="Atilla İlhan, home">
+      <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="26" height="26">
+      <b>ATILLA</b>
+    </a>
     <div class="nav-r">
       <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn btn-solid" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">
+      <a class="gh" href="https://github.com/SirAtilotty" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span class="btn-label">GitHub</span>
+        <span>GitHub</span>
       </a>
     </div>
   </div>
 </nav>
 
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <canvas id="dots" aria-hidden="true"></canvas>
-    <div class="hero-in">
-      <div class="scrim" aria-hidden="true"></div>
-      <p class="hud prompt"><b>siratilotty@arch</b>:~$ whoami</p>
-      <div class="wm-box">
-        <div class="wm" role="img" aria-label="Atilla">
-          <span style="--i:0" aria-hidden="true">A</span><span style="--i:1" aria-hidden="true">T</span><span style="--i:2" aria-hidden="true">I</span><span style="--i:3" aria-hidden="true">L</span><span style="--i:4" aria-hidden="true">L</span><span style="--i:5" aria-hidden="true">A</span>
+<main id="top" class="frame">
+  <section class="about">
+    <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="88" height="88">
+    <div>
+      <h1>Hi, I'm Atilla.</h1>
+      <p>Just an ordinary high school student who's in love with coding. I only know Java, and I'm trying to learn C 𐔌˙.</p>
+      <p>From Türkiye. I use Arch Linux, and I tinker with a Raspberry Pi 5 at home.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec-title">Projects</h2>
+    <div class="lineup">
+      <!-- Pardus Pen -->
+      <a class="card" data-reveal style="--app:#ff8a3d" href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener">
+        <span class="bar" aria-hidden="true"></span>
+        <div class="preview dark" aria-hidden="true">
+          <img src="img/pardus-pen.png" alt="" width="880" height="478" loading="lazy">
         </div>
-      </div>
-      <h1 data-reveal>Hi, I'm Atilla. I build small tools.</h1>
-      <p class="lede" data-reveal>A high school student from Türkiye. I build things on my own, and every now and then I send a fix or a feature to an open source project.</p>
-      <div class="ctas" data-reveal>
-        <a class="btn btn-solid" href="#projects">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-          See my projects
-        </a>
-        <a class="btn btn-line" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-      </div>
-      <p class="hud typed" aria-live="polite"><span id="typed"></span><span class="cur"></span></p>
-      <div class="meta hud" data-reveal>
-        <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          SirAtilotty
-        </a>
-        <span>Türkiye</span>
-        <span>Arch Linux, btw</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 PROJECTS -->
-  <section class="sec" id="projects">
-    <div class="frame">
-      <span class="tick l" aria-hidden="true"></span><span class="tick r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <p class="hud muted"><span class="faint">01</span><span class="slash" aria-hidden="true">/</span>Projects</p>
-        <p class="hud faint hide-sm">Five builds · Open source</p>
-      </div>
-      <div class="intro">
-        <h2 data-reveal>Five projects. <span class="accent">Some mine</span>, some shared.</h2>
-        <p data-reveal>Things I've built on my own, and a couple I've helped with. Every one of them is open on GitHub.</p>
-      </div>
-
-      <div class="lineup">
-        <!-- Pardus Pen -->
-        <a class="card" data-reveal style="--app:#ff8a3d" href="https://github.com/pardus/pardus-pen" target="_blank" rel="noopener">
-          <span class="bar" aria-hidden="true"></span>
-          <div class="card-head"><span class="hud num">01</span><p class="hud faint">Contributor · Merged</p></div>
-          <div class="preview dark" aria-hidden="true">
-            <img src="img/pardus-pen.png" alt="" width="880" height="478" loading="lazy">
-          </div>
-          <div class="card-body">
-            <h3>Pardus <em>Pen</em></h3>
-            <p>The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer reviewed it and merged it in.</p>
-            <div class="tags"><span class="tag hl">Merged PR</span><span class="tag">C++</span><span class="tag">Qt6</span></div>
-            <span class="hud explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
-          </div>
-        </a>
-
-        <!-- ATICOM -->
-        <a class="card" data-reveal style="--app:#2fc8e8" href="https://github.com/SirAtilotty/ATICOM" target="_blank" rel="noopener">
-          <span class="bar" aria-hidden="true"></span>
-          <div class="card-head"><span class="hud num">02</span><p class="hud faint">Chat app</p></div>
-          <div class="preview logo" aria-hidden="true">
-            <img src="img/aticom.svg" alt="" width="512" height="512" loading="lazy">
-          </div>
-          <div class="card-body">
-            <h3>ATI<em>COM</em></h3>
-            <p>A chat app for me and my friends. You can only join with an invite. It runs in the browser and installs on your phone like a normal app, with photos, voice messages and notifications. It runs on my Raspberry Pi at home.</p>
-            <div class="tags"><span class="tag hl">Self-hosted</span><span class="tag">JavaScript</span><span class="tag">Node.js</span></div>
-            <span class="hud explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
-          </div>
-        </a>
-
-        <!-- Image2Spectrogram -->
-        <a class="card" data-reveal style="--app:#a77bff" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">
-          <span class="bar" aria-hidden="true"></span>
-          <div class="card-head"><span class="hud num">03</span><p class="hud faint">Image → Audio</p></div>
-          <div class="preview rec" aria-hidden="true">
-            <video src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline></video>
-          </div>
-          <div class="card-body">
-            <h3>Image2<em>Spectrogram</em></h3>
-            <p>Turns a picture into a <code>.wav</code> file. If you play it, it just sounds like weird beeps. Open it in a spectrogram view, like the one in Audacity, and the picture is there.</p>
-            <div class="tags"><span class="tag hl">CLI</span><span class="tag">Python</span><span class="tag">NumPy</span></div>
-            <span class="hud explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
-          </div>
-        </a>
-
-        <!-- Hypixel Status Checker -->
-        <a class="card" data-reveal style="--app:#4fd06a" href="https://github.com/SirAtilotty/HypixelStatusChecker" target="_blank" rel="noopener">
-          <span class="bar" aria-hidden="true"></span>
-          <div class="card-head"><span class="hud num">04</span><p class="hud faint">Minecraft tool</p></div>
-          <div class="preview shots" aria-hidden="true">
-            <img src="img/hypixel-1.png" alt="" width="293" height="129" loading="lazy">
-            <img src="img/hypixel-2.png" alt="" width="293" height="129" loading="lazy">
-            <img src="img/hypixel-3.png" alt="" width="264" height="321" loading="lazy">
-          </div>
-          <div class="card-body">
-            <h3>Hypixel <em>Status</em></h3>
-            <p>Type a Minecraft username and it tells you if that player is online on Hypixel right now, and if they are, which game they're in and what rank they have.</p>
-            <div class="tags"><span class="tag hl">Desktop GUI</span><span class="tag">Java</span><span class="tag">Hypixel API</span></div>
-            <span class="hud explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
-          </div>
-        </a>
-
-        <!-- Green Türkiye -->
-        <a class="card" data-reveal style="--app:#9bd34a" href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener">
-          <span class="bar" aria-hidden="true"></span>
-          <div class="card-head"><span class="hud num">05</span><p class="hud faint">Contributor · Game</p></div>
-          <div class="preview navy fade" aria-hidden="true">
-            <img src="img/green-turkiye-map.webp" alt="" width="880" height="432" loading="lazy">
-            <img src="img/green-turkiye-menu.webp" alt="" width="623" height="524" loading="lazy">
-          </div>
-          <div class="card-body">
-            <h3>Green <em>Türkiye</em></h3>
-            <p>A strategy game about environmental problems, started by my friend ahmojunior. You pick a region and try to fix what's going wrong there. I helped build parts of it.</p>
-            <div class="tags"><span class="tag hl">Play in browser</span><span class="tag">TypeScript</span><span class="tag">React</span></div>
-            <span class="hud explore">Play it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
-          </div>
-        </a>
-
-        <!-- Next up -->
-        <div class="next" data-reveal>
-          <p class="hud faint">Next up</p>
-          <h3>More builds <span class="accent">on the way</span>.</h3>
-          <p>New tools and pull requests show up on GitHub first.</p>
-          <a class="btn btn-solid btn-sm" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">Follow on GitHub</a>
+        <div class="card-body">
+          <h3>Pardus <em>Pen</em></h3>
+          <p>The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer took my commit into the project and tweaked it a bit afterwards.</p>
+          <div class="tags"><span class="tag hl">Commit in Pardus Pen</span><span class="tag">C++</span><span class="tag">Qt6</span></div>
+          <span class="explore">See my commit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
         </div>
-      </div>
-    </div>
-  </section>
+      </a>
 
-  <!-- 02 STACK -->
-  <section class="sec" id="stack">
-    <div class="frame">
-      <span class="tick l" aria-hidden="true"></span><span class="tick r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <p class="hud muted"><span class="faint">02</span><span class="slash" aria-hidden="true">/</span>Stack</p>
-        <p class="hud faint hide-sm">Languages · Tools · Machines</p>
-      </div>
-      <div class="intro">
-        <h2 data-reveal>What I <span class="accent">use</span>.</h2>
-        <p data-reveal>The languages I write in and the machines I run things on.</p>
-      </div>
-      <div class="cells">
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">.java</span><span class="hud faint">01</span></div><h3>Java</h3><p>Language</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">.c</span><span class="hud faint">02</span></div><h3>C</h3><p>Language</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">.py</span><span class="hud faint">03</span></div><h3>Python</h3><p>Language</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">git</span><span class="hud faint">04</span></div><h3>Git</h3><p>Version control</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">{ }</span><span class="hud faint">05</span></div><h3>VS Code</h3><p>Editor</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">arch</span><span class="hud faint">06</span></div><h3>Arch Linux</h3><p>Daily driver</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">deb</span><span class="hud faint">07</span></div><h3>Debian</h3><p>Operating system</p></div>
-        <div class="cell" data-reveal><div class="cell-top"><span class="glyph">kali</span><span class="hud faint">08</span></div><h3>Kali Linux</h3><p>Operating system</p></div>
-        <div class="cell wide" data-reveal><div class="cell-top"><span class="glyph">~/pc</span><span class="hud faint">Main computer</span></div><h3>Arch Linux</h3><p>Where everything gets written, and compiled, and compiled again.</p></div>
-        <div class="cell wide" data-reveal><div class="cell-top"><span class="glyph">~/pi</span><span class="hud faint">Home server</span></div><h3>Raspberry Pi 5</h3><p>Sits at home and runs ATICOM.</p></div>
-      </div>
-    </div>
-  </section>
+      <!-- Image2Spectrogram -->
+      <a class="card" data-reveal style="--app:#a77bff" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">
+        <span class="bar" aria-hidden="true"></span>
+        <div class="preview rec" aria-hidden="true">
+          <video src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline></video>
+        </div>
+        <div class="card-body">
+          <h3>Image2<em>Spectrogram</em></h3>
+          <p>Turns a picture into a <code>.wav</code> file. If you play it, it just sounds like weird beeps. Open it in a spectrogram view, like the one in Audacity, and the picture is there.</p>
+          <div class="tags"><span class="tag hl">CLI</span><span class="tag">Python</span><span class="tag">NumPy</span></div>
+          <span class="explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        </div>
+      </a>
 
-  <!-- 03 ABOUT BAND -->
-  <section class="sec">
-    <div class="frame">
-      <span class="tick l" aria-hidden="true"></span><span class="tick r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <p class="hud muted"><span class="faint">03</span><span class="slash" aria-hidden="true">/</span>Most days</p>
-        <p class="hud faint hide-sm">A typical evening</p>
-      </div>
-      <div class="band">
-        <p class="hud accent" data-reveal>Status: building</p>
-        <h2 class="big" data-reveal>Usually compiling <span class="serif">something</span>.</h2>
-        <p data-reveal>Or trying to figure out why it won't compile. Either way, something new ends up on GitHub.</p>
-      </div>
-    </div>
-  </section>
+      <!-- Hypixel Status Checker -->
+      <a class="card" data-reveal style="--app:#4fd06a" href="https://github.com/SirAtilotty/HypixelStatusChecker" target="_blank" rel="noopener">
+        <span class="bar" aria-hidden="true"></span>
+        <div class="preview shots" aria-hidden="true">
+          <img src="img/hypixel-1.png" alt="" width="293" height="129" loading="lazy">
+          <img src="img/hypixel-2.png" alt="" width="293" height="129" loading="lazy">
+          <img src="img/hypixel-3.png" alt="" width="264" height="321" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3>Hypixel <em>Status</em></h3>
+          <p>Type a Minecraft username and it tells you if that player is online on Hypixel right now, and if they are, which game they're in and what rank they have.</p>
+          <div class="tags"><span class="tag hl">Desktop GUI</span><span class="tag">Java</span><span class="tag">Hypixel API</span></div>
+          <span class="explore">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        </div>
+      </a>
 
-  <!-- START -->
-  <section class="sec">
-    <div class="frame">
-      <span class="tick l" aria-hidden="true"></span><span class="tick r" aria-hidden="true"></span>
-      <div class="start">
-        <p class="hud faint">Open source · Türkiye</p>
-        <h2 class="big" data-reveal>Let's build <span class="accent">something</span>.</h2>
-        <p>Got an idea, a bug, or a project that needs a hand? You can find me on GitHub.</p>
-        <a class="btn btn-solid" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          github.com/SirAtilotty
-        </a>
-      </div>
+      <!-- Green Türkiye -->
+      <a class="card" data-reveal style="--app:#9bd34a" href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener">
+        <span class="bar" aria-hidden="true"></span>
+        <div class="preview navy fade" aria-hidden="true">
+          <img src="img/green-turkiye-map.webp" alt="" width="880" height="432" loading="lazy">
+          <img src="img/green-turkiye-menu.webp" alt="" width="623" height="524" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3>Green <em>Türkiye</em></h3>
+          <p>A strategy game about environmental problems, started by my friend ahmojunior. You pick a region and try to fix what's going wrong there. I helped build parts of it.</p>
+          <div class="tags"><span class="tag hl">Play in browser</span><span class="tag">TypeScript</span><span class="tag">React</span></div>
+          <span class="explore">Play it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        </div>
+      </a>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="frame">
-    <div class="foot">
-      <div class="me">
-        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="Atilla İlhan" width="40" height="40">
-        <p>Atilla İlhan. High school student from Türkiye who builds small tools and contributes to open source.</p>
-      </div>
-      <nav aria-label="Projects">
-        <p class="hud faint">Projects</p>
-        <ul>
-          <li><a href="https://github.com/pardus/pardus-pen" target="_blank" rel="noopener">Pardus Pen</a></li>
-          <li><a href="https://github.com/SirAtilotty/ATICOM" target="_blank" rel="noopener">ATICOM</a></li>
-          <li><a href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">Image2Spectrogram</a></li>
-          <li><a href="https://github.com/SirAtilotty/HypixelStatusChecker" target="_blank" rel="noopener">Hypixel Status Checker</a></li>
-          <li><a href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener">Green Türkiye</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Elsewhere">
-        <p class="hud faint">Elsewhere</p>
-        <ul>
-          <li><a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#stack">Stack</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-bar hud">
-      <span>© <span id="yr"></span> Atilla İlhan</span>
-      <span>Plain HTML · No frameworks</span>
-    </div>
-  </div>
+<footer class="frame foot">
+  <p>Say hi at <a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a>, or find me on <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p class="faint">© <span id="yr"></span> Atilla İlhan</p>
 </footer>
 
 <script>
@@ -526,71 +271,16 @@
     var next = isDark() ? "light" : "dark";
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("atilla-theme", next); } catch (e) {}
-    drawDots();
   });
-
-  /* typed line */
-  var lines = ["high school student", "arch linux user (btw)", "java · c · python", "pardus pen contributor"];
-  var typed = document.getElementById("typed");
-  if (still) typed.textContent = lines[0];
-  else (async function () {
-    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    await wait(900);
-    for (var i = 0; ; i = (i + 1) % lines.length) {
-      for (var ch of lines[i]) { typed.textContent += ch; await wait(55); }
-      await wait(1600);
-      while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(26); }
-      await wait(300);
-    }
-  })();
 
   /* reveal on scroll */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll("[data-reveal]").forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    el.style.transitionDelay = (i % 3) * 70 + "ms";
     io.observe(el);
   });
-
-  /* nav active link */
-  var links = document.querySelectorAll(".nav-links a");
-  var ids = ["projects", "stack"];
-  addEventListener("scroll", function () {
-    var cur = "top";
-    ids.forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
-    links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + cur); });
-  }, { passive: true });
-
-  /* hero dot field */
-  var cv = document.getElementById("dots"), ctx = cv.getContext("2d");
-  var W = 0, H = 0, mouse = { x: -9999, y: -9999 }, raf = 0;
-  function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
-  function size() {
-    var dpr = Math.min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect();
-    W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function drawDots() {
-    ctx.clearRect(0, 0, W, H);
-    var gap = 26, base = cssVar("--line-strong"), acc = cssVar("--accent");
-    for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) {
-      var d = Math.hypot(mouse.x - x, mouse.y - y), k = Math.max(0, 1 - d / 170);
-      ctx.fillStyle = k > .05 ? acc : base;
-      ctx.globalAlpha = k > .05 ? .25 + k * .75 : 1;
-      ctx.beginPath(); ctx.arc(x, y, 1 + k * 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function queue() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawDots(); }); }
-  var hero = document.querySelector(".hero");
-  if (!still && matchMedia("(pointer: fine)").matches) {
-    hero.addEventListener("pointermove", function (e) { var b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; queue(); });
-    hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; queue(); });
-  }
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawDots);
-  addEventListener("resize", function () { size(); drawDots(); });
-  size(); drawDots();
 })();
 </script>
 </body>
