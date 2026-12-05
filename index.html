@@ -83,6 +83,7 @@
   .brand img { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); }
   .brand b { font-family: var(--display); font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: .02em; }
   .nav-links { display: flex; align-items: stretch; list-style: none; }
+  .nav-links li { display: flex; }
   .nav-links a { display: flex; align-items: center; padding: 0 10px; color: var(--muted); }
   .nav-links a span { padding: 3px 7px; }
   .nav-links a:hover { color: var(--ink); }
@@ -165,11 +166,8 @@
   .next .btn { align-self: flex-start; margin-top: 6px; }
 
   /* preview internals */
-  .s-line { stroke: var(--line-strong); } .s-app { stroke: var(--app); } .s-ink { stroke: var(--ink); }
-  .f-bg { fill: var(--bg); } .f-app { fill: var(--app); } .f-ink { fill: var(--ink); } .f-faint { fill: var(--faint); } .f-sunken { fill: var(--bg-sunken); }
-  .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  .card:hover .draw { animation: draw 1.2s cubic-bezier(.4,0,.2,1); }
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .s-ink { stroke: var(--ink); }
+  .f-bg { fill: var(--bg); } .f-ink { fill: var(--ink); } .f-faint { fill: var(--faint); } .f-sunken { fill: var(--bg-sunken); }
   .svgtxt { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
 
   .chat { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 7px; padding: 14px 18px; font-size: 12.5px; line-height: 1.35; }
@@ -182,46 +180,17 @@
   .voice span { width: 2px; background: var(--app); border-radius: 1px; }
   .voice em { font-style: normal; font-family: var(--mono); font-size: 10px; margin-left: 6px; color: var(--muted); }
 
-  /* hypixel: animated app windows */
-  .desk { position: absolute; inset: 0; }
-  .win { position: absolute; left: 50%; top: 50%; background: var(--bg); border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgba(0,0,0,.18); transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
-  .tb { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--bg-sunken); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-  .tb i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
-  .tb span { margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wb { padding: 12px 14px; }
-  .w1 { width: min(76%, 300px); transform: translate(-50%, -50%); }
-  .w1 .lbl { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-  .field { margin-top: 6px; height: 30px; display: flex; align-items: center; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--bg-sunken); font-family: var(--mono); font-size: 12px; color: var(--ink-strong); transition: border-color .2s, box-shadow .2s; }
-  .desk.s1 .field { border-color: var(--app); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app) 25%, transparent); }
-  .field .caret { display: inline-block; width: 1px; height: 14px; margin-left: 1px; background: var(--ink-strong); animation: blink 1s steps(1) infinite; }
-  .w1 .row { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
-  .kbd { font-family: var(--mono); font-size: 9px; padding: 2px 6px; border: 1px solid var(--line-strong); color: var(--muted); transition: background .1s, color .1s; }
-  .okbtn { font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 5px 12px; background: var(--invert-bg); color: var(--invert-fg); transition: transform .1s, background .1s, color .1s; }
-  .desk.s2 .kbd, .desk.s2 .okbtn { background: var(--app); color: #000; border-color: transparent; }
-  .desk.s2 .okbtn { transform: scale(.92); }
-  .desk.s3 .w1 { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
-  .w2 { width: min(84%, 330px); opacity: 0; transform: translate(-50%, -42%) scale(.96); }
-  .desk.s3 .w2 { opacity: 1; transform: translate(-50%, -50%); transition-delay: .12s; }
-  .prof { display: flex; gap: 12px; align-items: center; }
-  .preview .head { width: 62px; height: 62px; flex: none; border: 1px solid var(--line-strong); shape-rendering: crispEdges; }
-  .desk.s3 .preview .head, .desk.s3 .head { animation: pop .5s cubic-bezier(.2,1.4,.4,1) .25s both; }
-  @keyframes pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
-  .info { flex: 1; min-width: 0; }
-  .pname { font-weight: 600; font-size: 13px; color: var(--ink-strong); white-space: nowrap; }
-  .rank { font-family: var(--mono); font-weight: 700; color: color-mix(in srgb, #2fd3e6 70%, var(--ink-strong)); }
-  .rank i { font-style: normal; color: #ff5a5a; }
-  .kv { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 11px; white-space: nowrap; }
-  .kv span { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-  .kv b { font-weight: 500; color: var(--ink-strong); }
-  .on { color: #2ea043 !important; }
-  .on::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #2ea043; vertical-align: 1px; animation: livedot 1.6s ease-out infinite; }
-  @keyframes livedot { 0% { box-shadow: 0 0 0 0 rgba(46,160,67,.6); } 100% { box-shadow: 0 0 0 6px rgba(46,160,67,0); } }
-  .w2 .r { opacity: 0; transform: translateX(-6px); transition: opacity .35s, transform .35s; }
-  .desk.s3 .w2 .r { opacity: 1; transform: none; }
-  .desk.s3 .w2 .r:nth-child(1) { transition-delay: .35s; }
-  .desk.s3 .w2 .r:nth-child(2) { transition-delay: .55s; }
-  .desk.s3 .w2 .r:nth-child(3) { transition-delay: .75s; }
-  .desk.s3 .w2 .r:nth-child(4) { transition-delay: .95s; }
+  /* real screenshots and recordings */
+  .preview > img, .preview > video { width: 100%; height: 100%; object-fit: contain; }
+  .preview.dark { background: #000; }
+  .preview.rec { background: #313443; }
+  .shots > img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 86%; max-height: 86%; opacity: 0; animation: 8s infinite; }
+  .shots > img:nth-child(1) { animation-name: shot1; }
+  .shots > img:nth-child(2) { animation-name: shot2; }
+  .shots > img:nth-child(3) { opacity: 1; animation-name: shot3; }
+  @keyframes shot1 { 0%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+  @keyframes shot2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  @keyframes shot3 { 0%, 43% { opacity: 0; } 45%, 98% { opacity: 1; } 100% { opacity: 0; } }
 
   /* green türkiye: region map */
   .tr-reg { stroke: var(--bg); stroke-width: 1.2; stroke-linejoin: round; opacity: .5; transition: opacity .3s; }
@@ -253,7 +222,7 @@
   /* ---------- footer ---------- */
   footer { border-top: 1px solid var(--line); }
   .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--line); }
-  .foot > div { background: var(--bg); padding: 32px; }
+  .foot > * { background: var(--bg); padding: 32px; }
   .foot .me { padding: 40px; }
   .foot .me img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); }
   .foot .me p { margin-top: 16px; max-width: 300px; color: var(--muted); }
@@ -287,7 +256,7 @@
     .start { padding: 80px 16px; }
     .foot { grid-template-columns: 1fr 1fr; }
     .foot .me { grid-column: span 2; padding: 28px 16px; }
-    .foot > div { padding: 24px 16px; }
+    .foot > * { padding: 24px 16px; }
     .foot-bar { padding: 16px; }
     .brand { padding: 0 16px; }
     .hero-in { padding: 72px 16px; }
@@ -382,21 +351,8 @@
         <a class="card" data-reveal style="--app:#ff8a3d" href="https://github.com/pardus/pardus-pen" target="_blank" rel="noopener">
           <span class="bar" aria-hidden="true"></span>
           <div class="card-head"><span class="hud num">01</span><p class="hud faint">Contributor · Merged</p></div>
-          <div class="preview" aria-hidden="true">
-            <svg viewBox="0 0 320 200">
-              <rect x="16" y="34" width="36" height="132" rx="2" class="f-bg s-line" stroke-width="1"/>
-              <circle cx="34" cy="54" r="7" fill="none" class="s-ink" stroke-width="1.6"/>
-              <rect x="27" y="74" width="14" height="12" fill="none" class="s-ink" stroke-width="1.6"/>
-              <path d="M34 96 L42 109 L26 109 Z" fill="none" class="s-ink" stroke-width="1.6" stroke-linejoin="round"/>
-              <rect x="20" y="120" width="28" height="22" class="f-app"/>
-              <ellipse cx="34" cy="131" rx="9" ry="5.5" fill="none" stroke="#000" stroke-width="1.6"/>
-              <ellipse cx="190" cy="98" rx="96" ry="54" fill="none" class="s-app draw" pathLength="1" stroke-width="3"/>
-              <rect x="94" y="44" width="192" height="108" fill="none" class="s-line" stroke-dasharray="3 4"/>
-              <rect x="91" y="41" width="6" height="6" class="f-bg s-app"/><rect x="283" y="41" width="6" height="6" class="f-bg s-app"/>
-              <rect x="91" y="149" width="6" height="6" class="f-bg s-app"/><rect x="283" y="149" width="6" height="6" class="f-bg s-app"/>
-              <rect x="222" y="168" width="80" height="20" class="f-ink"/>
-              <text x="262" y="181.5" text-anchor="middle" class="svgtxt f-bg">ALT + A</text>
-            </svg>
+          <div class="preview dark" aria-hidden="true">
+            <img src="img/pardus-pen.png" alt="" width="880" height="478" loading="lazy">
           </div>
           <div class="card-body">
             <h3>Pardus <em>Pen</em></h3>
@@ -430,13 +386,8 @@
         <a class="card" data-reveal style="--app:#a77bff" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener">
           <span class="bar" aria-hidden="true"></span>
           <div class="card-head"><span class="hud num">03</span><p class="hud faint">Image → Audio</p></div>
-          <div class="preview" aria-hidden="true">
-            <svg viewBox="0 0 320 200" id="spec">
-              <rect x="24" y="14" width="284" height="164" class="f-bg s-line" stroke-width="1"/>
-              <g id="spec-cells" class="f-app"></g>
-              <text x="12" y="20" class="svgtxt f-faint">Hz</text>
-              <text x="296" y="192" class="svgtxt f-faint">t</text>
-            </svg>
+          <div class="preview rec" aria-hidden="true">
+            <video src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline></video>
           </div>
           <div class="card-body">
             <h3>Image2<em>Spectrogram</em></h3>
@@ -450,29 +401,10 @@
         <a class="card" data-reveal style="--app:#4fd06a" href="https://github.com/SirAtilotty/HypixelStatusChecker" target="_blank" rel="noopener">
           <span class="bar" aria-hidden="true"></span>
           <div class="card-head"><span class="hud num">04</span><p class="hud faint">Minecraft tool</p></div>
-          <div class="preview" aria-hidden="true">
-            <div class="desk s0" id="hyp">
-              <div class="win w1">
-                <div class="tb"><i></i><i></i><i></i><span>Hypixel Status Checker</span></div>
-                <div class="wb">
-                  <div class="lbl">Enter player name</div>
-                  <div class="field"><span id="hyp-name"></span><span class="caret"></span></div>
-                  <div class="row"><span class="kbd">↵ Enter</span><span class="okbtn">Check</span></div>
-                </div>
-              </div>
-              <div class="win w2">
-                <div class="tb"><i></i><i></i><i></i><span>Player profile</span></div>
-                <div class="wb prof">
-                  <svg class="head" viewBox="0 0 8 8" id="hyp-head"></svg>
-                  <div class="info">
-                    <div class="pname r"><span class="rank">[MVP<i>+</i>]</span> Player_42</div>
-                    <div class="kv r"><span>Status</span><b class="on">Online</b></div>
-                    <div class="kv r"><span>Rank</span><b>MVP+</b></div>
-                    <div class="kv r"><span>Lobby</span><b>Bed Wars · Lobby 3</b></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="preview shots" aria-hidden="true">
+            <img src="img/hypixel-1.png" alt="" width="293" height="129" loading="lazy">
+            <img src="img/hypixel-2.png" alt="" width="293" height="129" loading="lazy">
+            <img src="img/hypixel-3.png" alt="" width="264" height="321" loading="lazy">
           </div>
           <div class="card-body">
             <h3>Hypixel <em>Status</em></h3>
@@ -614,6 +546,7 @@
   var root = document.documentElement;
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("yr").textContent = new Date().getFullYear();
+  if (still) document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
 
   /* theme toggle */
   function isDark() {
@@ -660,20 +593,6 @@
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + cur); });
   }, { passive: true });
 
-  /* spectrogram preview (a heart hidden in the noise) */
-  var g = document.getElementById("spec-cells");
-  if (g) {
-    var cols = 56, rows = 28, x0 = 24, y0 = 14, w = 284, h = 164, cw = w / cols, chh = h / rows, s = "";
-    for (var x = 0; x < cols; x++) for (var y = 0; y < rows; y++) {
-      var px = (x + .5) * cw - w / 2, py = h / 2 - (y + .5) * chh;
-      var hx = px / 58, hy = py / 58 + .15;
-      var inside = Math.pow(hx * hx + hy * hy - 1, 3) - hx * hx * Math.pow(hy, 3) <= 0;
-      var o = inside ? .7 + Math.random() * .3 : Math.random() * .16 * (.4 + y / rows);
-      if (o > .03) s += '<rect x="' + (x0 + x * cw).toFixed(1) + '" y="' + (y0 + y * chh).toFixed(1) + '" width="' + (cw - .6).toFixed(1) + '" height="' + (chh - .6).toFixed(1) + '" opacity="' + o.toFixed(2) + '"/>';
-    }
-    g.innerHTML = s;
-  }
-
   /* Türkiye's seven regions (simplified, lon/lat), Karadeniz selected */
   var tr = document.getElementById("tr-regions");
   if (tr) {
@@ -699,33 +618,6 @@
       out += '<text class="tr-lbl" text-anchor="middle" x="' + q[0] + '" y="' + q[1] + '">' + r.n + '</text>';
     });
     tr.innerHTML = out;
-  }
-
-  /* hypixel checker: name prompt -> profile window */
-  var head = document.getElementById("hyp-head");
-  if (head) {
-    var px = ["HHHHHHHH","HhhhhhhH","HhSSSShH","HGgGGgGH","HSSSSSSH","HSsSSsSH","HSSMMSSH","HHSSSSHH"];
-    var pal = { H: "#3a5a40", h: "#588157", S: "#f1c27d", s: "#d9a066", G: "#222222", g: "#6fb3ff", M: "#8a4b3a" }, hs = "";
-    px.forEach(function (row, y) { for (var x = 0; x < 8; x++) hs += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[row[x]] + '"/>'; });
-    head.innerHTML = hs;
-  }
-  var desk = document.getElementById("hyp"), nameEl = document.getElementById("hyp-name");
-  if (desk) {
-    var NAME = "Player_42", sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    if (still) { nameEl.textContent = NAME; desk.className = "desk s3"; }
-    else (async function () {
-      for (;;) {
-        desk.className = "desk s0"; nameEl.textContent = "";
-        await sleep(1000);
-        desk.className = "desk s1";
-        for (var ch of NAME) { nameEl.textContent += ch; await sleep(95 + Math.random() * 70); }
-        await sleep(550);
-        desk.className = "desk s1 s2";
-        await sleep(380);
-        desk.className = "desk s3";
-        await sleep(4600);
-      }
-    })();
   }
 
   /* hero dot field */
