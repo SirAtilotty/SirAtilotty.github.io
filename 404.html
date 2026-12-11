@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · Atilla İlhan</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#1b5a92">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/236013363?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&text=%E2%B3%8A&display=swap" rel="stylesheet">
 <script>
   (function () {
@@ -20,24 +17,28 @@
   })();
 </script>
 <style>
-  /* same colors as index.html */
-  :root { color-scheme: dark; --bg: #0b0d10; --ink: #d8dee6; --strong: #f4f7fa; --muted: #8a95a2; --blue: #1793d1; --blue-soft: #5cb8ea; }
+  /* same forum skin as index.html */
   :root[lang="tr"] [lang="en"], :root[lang="en"] [lang="tr"] { display: none !important; }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
-         background: var(--bg); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif, "Noto Sans Coptic"; }
-  .code { font: 800 clamp(4rem, 18vw, 8rem)/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: -.04em; color: var(--blue); }
-  .cat { font-size: 1.6rem; color: var(--muted); }
-  h1 { margin-top: 8px; font-size: 1.25rem; font-weight: 600; color: var(--strong); }
-  a { margin-top: 4px; color: var(--blue-soft); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
-  a:hover { color: var(--strong); text-decoration-color: currentColor; }
+  body { background: #cfd8e4; color: #000; font: 13px/1.5 Verdana, Tahoma, "DejaVu Sans", sans-serif, "Noto Sans Coptic"; padding: 48px 12px; }
+  a { color: #22229c; }
+  a:hover { color: #ff4400; }
+  .box { max-width: 520px; margin: 0 auto; border: 1px solid #7f95b5; background: #f5f5ff; }
+  .bar { padding: 5px 8px; background: linear-gradient(#8ca3c8, #5c7099); color: #fff; font-weight: bold; }
+  .body { padding: 14px 12px 16px; }
+  .body h1 { font-size: 15px; }
+  .body p { margin-top: 10px; }
+  .cat { color: #555; }
 </style>
 </head>
 <body>
-  <p class="code">404</p>
-  <p class="cat" aria-hidden="true">₍^. .^₎Ⳋ</p>
-  <h1><span lang="en">This page doesn't exist.</span><span lang="tr">Böyle bir sayfa yok.</span></h1>
-  <a href="/"><span lang="en">Back to the home page</span><span lang="tr">Ana sayfaya dön</span></a>
+  <div class="box">
+    <div class="bar"><span lang="en">siratilotty.dev message</span><span lang="tr">siratilotty.dev mesajı</span></div>
+    <div class="body">
+      <h1>404: <span lang="en">This page doesn't exist.</span><span lang="tr">Böyle bir sayfa yok.</span></h1>
+      <p class="cat" aria-hidden="true">₍^. .^₎Ⳋ</p>
+      <p><a href="/"><span lang="en">Back to the home page</span><span lang="tr">Ana sayfaya dön</span></a></p>
+    </div>
+  </div>
 </body>
 </html>

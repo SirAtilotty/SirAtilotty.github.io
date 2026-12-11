@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atilla İlhan</title>
 <meta name="description" content="An ordinary high school student from Türkiye who's in love with coding.">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#1b5a92">
 <meta property="og:title" content="Atilla İlhan">
 <meta property="og:description" content="An ordinary high school student from Türkiye who's in love with coding.">
 <meta property="og:type" content="website">
@@ -16,10 +16,6 @@
 <meta property="og:image:alt" content="Atilla İlhan's personal site">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/236013363?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-<!-- only the Ⳋ in the intro: most phones and Windows have no font for it -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&text=%E2%B3%8A&display=swap" rel="stylesheet">
 <script>
   (function () {
@@ -30,191 +26,254 @@
   })();
 </script>
 <style>
-  /* black and Arch blue, like my desktop. One theme on purpose. */
-  :root {
-    color-scheme: dark;
-    --bg: #0b0d10; --panel: #12161c; --line: #1e252e;
-    --ink: #d8dee6; --strong: #f4f7fa; --muted: #8a95a2;
-    --blue: #1793d1; --blue-soft: #5cb8ea;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-    --sans: "IBM Plex Sans", system-ui, sans-serif, "Noto Sans Coptic";
-  }
-  /* every text exists in both languages; show the one that matches <html lang> */
+  /* a forum skin from around 2010: Verdana, blue gradient bars, grey-blue rows */
   :root[lang="tr"] [lang="en"], :root[lang="en"] [lang="tr"] { display: none !important; }
-
+  :root { color-scheme: light; }
   * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-  body { background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  body { background: #cfd8e4; color: #000; font: 13px/1.5 Verdana, Tahoma, "DejaVu Sans", sans-serif, "Noto Sans Coptic"; padding: 12px max(1vw, 8px) 24px; }
   img, video { display: block; max-width: 100%; }
-  a { color: var(--blue-soft); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
-  a:hover { color: var(--strong); text-decoration-color: currentColor; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  ::selection { background: var(--blue); color: #000; }
-  code { font: .86em var(--mono); color: var(--strong); }
-  h1, h2, h3 { font-family: var(--mono); color: var(--strong); line-height: 1.15; }
+  a { color: #22229c; }
+  a:hover { color: #ff4400; }
+  :focus-visible { outline: 2px dotted #ff4400; outline-offset: 2px; }
+  code { font: 12px "Courier New", monospace; background: #fff; border: 1px solid #c4cbd8; padding: 0 3px; }
 
-  /* one narrow column, like a letter */
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+  .page { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #7f95b5; padding: 10px; }
+  .box { border: 1px solid #7f95b5; margin-top: 10px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 5px 8px; background: linear-gradient(#8ca3c8, #5c7099); color: #fff; font-weight: bold; }
+  .bar a { color: #fff; }
+  .bar.dark { background: linear-gradient(#4f6e9f, #2e4a78); font-weight: normal; font-size: 12px; }
+  .alt1 { background: #f5f5ff; }
+  .alt2 { background: #e1e4f2; }
+  .small { font-size: 12px; }
+  .muted { color: #555; }
 
-  .top { display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding-block: 20px; font: 15px var(--mono); }
-  .top a { color: var(--ink); text-decoration: none; }
-  .top a:hover { color: var(--blue-soft); }
-  #lang { min-width: 44px; min-height: 36px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--ink); font: 700 14px var(--mono); cursor: pointer; }
-  #lang:hover { border-color: var(--blue); color: var(--blue-soft); }
+  /* header */
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 18px 18px 16px; border: 1px solid #0f3a63;
+          background: linear-gradient(#3b8fd0, #1b5a92 60%, #134877); color: #fff; }
+  .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+  .logo img { width: 52px; height: 52px; border: 2px solid #fff; }
+  .logo b { display: block; font: bold 26px/1.1 "Trebuchet MS", "DejaVu Sans", sans-serif; text-shadow: 1px 1px 0 #0a2a4a; }
+  .logo i { font-size: 12px; color: #cfe6f8; }
+  .logo:hover { color: #fff; }
+  .guest { font-size: 12px; text-align: right; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px 10px; border: 1px solid #7f95b5; border-top: 0; background: linear-gradient(#f2f5fa, #d4dde9); font-size: 12px; font-weight: bold; }
+  .nav .lang { margin-left: auto; font-weight: normal; }
+  .nav button { border: 0; background: none; color: #22229c; font: inherit; text-decoration: underline; cursor: pointer; padding: 2px; }
+  .nav button:hover { color: #ff4400; }
+  :root[lang="tr"] #tr, :root[lang="en"] #en { color: #000; font-weight: bold; text-decoration: none; cursor: default; }
+  .crumb { margin-top: 10px; padding: 7px 10px; border: 1px solid #d1d1e1; background: #f5f5ff; font-size: 12px; }
+  .crumb b { font-size: 14px; }
 
-  .hi { padding-block: clamp(24px, 6vw, 72px) clamp(8px, 2vw, 24px); }
-  .hi img { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--blue); }
-  .hi h1 { margin-top: 24px; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; letter-spacing: -.02em; }
-  .hi p { margin-top: 16px; font-size: 1.2rem; }
-  .hi p + p { margin-top: 10px; font-size: 1.05rem; color: var(--muted); }
-  .hi .reach { margin-top: 22px; font: 15px var(--mono); color: var(--muted); }
-  .reach a { white-space: nowrap; }
+  /* announcement */
+  .note { padding: 10px 12px; }
+  .note h1 { font-size: 15px; }
+  .note p { margin-top: 8px; max-width: 70ch; }
 
-  section { padding-top: clamp(40px, 6vw, 64px); }
-  section > h2 { font-size: 1.5rem; font-weight: 700; }
+  /* posts */
+  .post { display: grid; grid-template-columns: 180px minmax(0, 1fr); border-top: 1px solid #7f95b5; }
+  .who { padding: 10px; border-right: 1px solid #c4cbd8; font-size: 12px; }
+  .who img { width: 80px; height: 80px; margin: 8px 0; border: 1px solid #7f95b5; }
+  .who .name { font-size: 13px; font-weight: bold; }
+  .who dl { margin-top: 4px; }
+  .who dt { display: inline; color: #555; }
+  .who dd { display: inline; }
+  .who dd::after { content: ""; display: block; }
+  .msg { padding: 10px 12px 12px; }
+  .msg h2 { font-size: 14px; }
+  .tag { display: inline-block; margin-right: 4px; padding: 0 5px; border: 1px solid #7f95b5; background: #e1e4f2; font: bold 11px Verdana, sans-serif; color: #2e4a78; vertical-align: 1px; }
+  .msg p { margin-top: 10px; max-width: 72ch; }
+  .att { margin-top: 12px; padding: 6px 8px 8px; border: 1px solid #c4cbd8; background: #fff; }
+  .att legend { padding: 0 4px; font-size: 12px; font-weight: bold; color: #2e4a78; }
+  .att .file { margin-top: 4px; font-size: 12px; color: #555; }
+  .player { position: relative; max-width: 560px; border: 1px solid #7f95b5; background: #000; }
+  .player video { width: 100%; height: auto; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .thumbs a { display: block; padding: 3px; border: 1px solid #7f95b5; background: #f5f5ff; }
+  .thumbs a:hover { border-color: #ff4400; }
+  .thumbs img { height: 120px; width: auto; }
+  .btn { display: inline-block; margin-top: 12px; padding: 3px 10px; border: 1px solid #7f95b5; background: linear-gradient(#fff, #d4dde9); color: #2e4a78; font-size: 12px; font-weight: bold; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: #ff4400; color: #ff4400; }
+  .listen { position: absolute; top: 8px; left: 8px; margin: 0; font-family: inherit; }
+  .listen::before { content: "▶ "; }
+  .listen[aria-pressed="true"]::before { content: "■ "; }
+  .sig { margin-top: 14px; color: #555; font-size: 12px; }
 
-  .project { padding-block: 32px; border-bottom: 1px solid var(--line); }
-  .project:last-child { border-bottom: 0; }
-  .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--panel); }
-  .media > img, .media > video { width: 100%; height: 100%; object-fit: contain; }
-  .media.black { background: #000; }
-  .media.slate { background: #313443; }
-  .media.navy { background: #070c1f; }
-  .project h3 { margin-top: 20px; font-size: 1.35rem; font-weight: 700; }
-  .project .meta { margin-top: 4px; font: 14px var(--mono); color: var(--muted); }
-  .project p:not(.meta) { margin-top: 12px; }
-  .project .go { display: inline-block; margin-top: 12px; font: 500 15px var(--mono); }
-  .listen { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font: 700 14px var(--mono); cursor: pointer; }
-  .listen:hover { background: #000; border-color: var(--blue); }
-  .listen::before { content: "▶"; font-size: 10px; }
-  .listen[aria-pressed="true"]::before { content: "■"; }
-  .fade > img { position: absolute; inset: 0; animation: fade 9s infinite; }
-  .fade > img:first-child { opacity: 0; animation-delay: -4.5s; }
-  @keyframes fade { 0%, 47%, 100% { opacity: 1; } 50%, 97% { opacity: 0; } }
-  .shots > img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 86%; max-height: 86%; opacity: 0; animation: 8s infinite; }
-  .shots > img:nth-child(1) { animation-name: shot1; }
-  .shots > img:nth-child(2) { animation-name: shot2; }
-  .shots > img:nth-child(3) { opacity: 1; animation-name: shot3; }
-  @keyframes shot1 { 0%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
-  @keyframes shot2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
-  @keyframes shot3 { 0%, 43% { opacity: 0; } 45%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  /* thread list */
+  .threads { width: 100%; border-collapse: collapse; }
+  .threads th { padding: 4px 8px; background: linear-gradient(#e9eef5, #cfd9e6); border-bottom: 1px solid #7f95b5; font-size: 12px; text-align: left; }
+  .threads td { padding: 7px 8px; border-top: 1px solid #c4cbd8; vertical-align: top; }
+  .threads td:last-child { white-space: nowrap; font-size: 12px; text-align: right; }
+  .threads .desc { display: block; font-size: 12px; color: #555; }
+  .px { font-weight: bold; }
+  .px.ok { color: #138a13; }
+  .px.wait { color: #c46200; }
+  .px.in { color: #1b5a92; }
 
-  .log { list-style: none; margin-top: 20px; }
-  .log li { padding-block: 14px; border-top: 1px solid var(--line); }
-  .log li:last-child { border-bottom: 1px solid var(--line); }
-  .log .when { display: block; font: 14px var(--mono); color: var(--muted); }
-  .log a { font-weight: 600; }
+  .online { padding: 8px 10px; font-size: 12px; }
+  .px.push { color: #1b5a92; }
+  .px.new { color: #7a3fb0; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 10px; padding: 6px 10px; border: 1px solid #7f95b5; background: linear-gradient(#f2f5fa, #d4dde9); font-size: 12px; }
+  .copy { margin-top: 12px; text-align: center; font-size: 12px; color: #555; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .badges span { display: flex; align-items: center; justify-content: center; width: 88px; height: 31px; border: 1px solid #000; font: bold 10px/1.1 Verdana, sans-serif; text-align: center; }
+  .b1 { background: linear-gradient(#1793d1, #0e5f88); color: #fff; }
+  .b2 { background: linear-gradient(#f8981d, #e76f00); color: #fff; }
+  .b3 { background: linear-gradient(#5c6bc0, #283593); color: #fff; }
+  .b4 { background: linear-gradient(#fff, #ccc); color: #000; }
 
-  .hello { margin-top: clamp(64px, 9vw, 112px); background: var(--blue); color: #05080b; }
-  .hello .wrap { padding-block: clamp(36px, 6vw, 56px); }
-  .hello p { font-size: 1.1rem; }
-  .hello a { color: #05080b; text-decoration-color: rgba(0,0,0,.45); }
-  .hello a:hover { text-decoration-color: currentColor; }
-  .hello .mail { display: inline-block; margin-top: 4px; font: 800 clamp(1.35rem, 5vw, 2.2rem)/1.2 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
-  .hello small { display: block; margin-top: 24px; font: 14px var(--mono); }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+  @media (max-width: 640px) {
+    .post { grid-template-columns: minmax(0, 1fr); }
+    .who { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 10px; border-right: 0; border-bottom: 1px solid #c4cbd8; }
+    .who img { grid-column: 1; grid-row: 1 / 3; width: 56px; height: 56px; margin: 0; }
+    .who .name, .who > div { grid-column: 2; align-self: center; }
+    .who dl { display: none; }
+    .guest { text-align: left; }
+    .threads td:last-child { white-space: normal; }
   }
+  @media (prefers-reduced-motion: reduce) { video { display: none; } }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="wrap top">
-  <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>
-  <button id="lang" type="button"><span lang="en" title="Türkçe">TR</span><span lang="tr" title="English">EN</span></button>
-</header>
+  <header class="head">
+    <a class="logo" href="/"><img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="52" height="52"><span><b>siratilotty.dev</b><i><span lang="en">Atilla's corner of the internet</span><span lang="tr">Atilla'nın internetteki köşesi</span></i></span></a>
+    <p class="guest"><span lang="en">Welcome, <b>Guest</b>.</span><span lang="tr">Hoş geldin, <b>Misafir</b>.</span><br><span id="now"></span></p>
+  </header>
+  <nav class="nav" aria-label="Main">
+    <a href="#posts"><span lang="en">Things I've made</span><span lang="tr">Yaptığım şeyler</span></a>
+    <a href="#contrib"><span lang="en">Projects I've helped with</span><span lang="tr">Katkıda bulunduğum projeler</span></a>
+    <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:hi@siratilotty.dev"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+    <span class="lang"><span lang="en">Language:</span><span lang="tr">Dil:</span> <button id="tr" type="button">Türkçe</button> | <button id="en" type="button">English</button></span>
+  </nav>
 
-<main class="wrap">
-  <div class="hi">
-    <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="96" height="96">
-    <h1><span lang="en">Hi, I'm Atilla.</span><span lang="tr">Merhaba, ben Atilla.</span></h1>
-    <p><span lang="en">Just an ordinary high school student who's in love with coding. I only know Java, and I'm trying to learn C ₍^. .^₎Ⳋ</span><span lang="tr">Sadece Java bilen ve C öğrenmeye çalışan, kodlamaya aşık sıradan bir lise öğrencisi ₍^. .^₎Ⳋ</span></p>
-    <p><span lang="en">From Türkiye. I use Arch Linux, and I tinker with a Raspberry Pi 5 at home.</span><span lang="tr">Türkiye'denim. Arch Linux kullanıyorum, evde de bir Raspberry Pi 5 ile uğraşıyorum.</span></p>
-    <p class="reach"><a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a> · <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">github.com/SirAtilotty</a></p>
-  </div>
+  <div class="crumb">⌂ <a href="/">siratilotty.dev</a> » <span lang="en">Introductions</span><span lang="tr">Tanışma</span><br><b><span lang="en">Hi, I'm Atilla</span><span lang="tr">Merhaba, ben Atilla</span></b></div>
 
-  <section id="projects">
-    <h2><span lang="en">Things I've made</span><span lang="tr">Yaptığım şeyler</span></h2>
-    <article class="project">
-      <div class="media black" aria-hidden="true">
-        <video src="img/pardus-pen.mp4" poster="img/pardus-pen-poster.webp" width="1022" height="600" autoplay muted loop playsinline></video>
+  <section class="box">
+    <div class="bar"><span><span lang="en">Announcement</span><span lang="tr">Duyuru</span></span><span class="small">08-11-2026</span></div>
+    <div class="note alt1">
+      <h1><span lang="en">Hi, I'm Atilla.</span><span lang="tr">Merhaba, ben Atilla.</span></h1>
+      <p><span lang="en">Just an ordinary high school student who's in love with coding. I only know Java, and I'm trying to learn C ₍^. .^₎Ⳋ</span><span lang="tr">Sadece Java bilen ve C öğrenmeye çalışan, kodlamaya aşık sıradan bir lise öğrencisi ₍^. .^₎Ⳋ</span></p>
+      <p><span lang="en">From Türkiye. I use Arch Linux, and I tinker with a Raspberry Pi 5 at home.</span><span lang="tr">Türkiye'denim. Arch Linux kullanıyorum, evde de bir Raspberry Pi 5 ile uğraşıyorum.</span></p>
+      <p><span lang="en">Write to me:</span><span lang="tr">Bana yaz:</span> <a href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a></p>
+    </div>
+  </section>
+
+  <section class="box">
+    <div class="bar"><span><span lang="en">Latest activity</span><span lang="tr">Son aktiviteler</span></span><span class="small"><span lang="en">from GitHub</span><span lang="tr">GitHub'dan</span></span></div>
+    <table class="threads"><tbody id="activity"><tr class="alt1"><td><span lang="en">Loading…</span><span lang="tr">Yükleniyor…</span></td><td></td></tr></tbody></table>
+  </section>
+
+  <section class="box" id="posts">
+    <div class="bar"><span><span lang="en">Thread: Things I've made</span><span lang="tr">Konu: Yaptığım şeyler</span></span><span class="small"><span lang="en">Page 1 of 1</span><span lang="tr">Sayfa 1/1</span></span></div>
+    <div class="bar dark" id="post1"><span>05-02-2026, 19:30</span><a href="#post1">#1</a></div>
+    <article class="post">
+      <div class="who alt2">
+        <a class="name" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">SirAtilotty</a>
+        <div><span lang="en">High school student</span><span lang="tr">Lise öğrencisi</span></div>
+        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="80" height="80" loading="lazy">
+        <dl><dt><span lang="en">Joined:</span><span lang="tr">Katılım:</span></dt> <dd><span lang="en">Oct 2025</span><span lang="tr">Ekim 2025</span></dd><dt><span lang="en">Location:</span><span lang="tr">Konum:</span></dt> <dd>Türkiye</dd><dt>OS:</dt> <dd>Arch Linux</dd><dt><span lang="en">Languages:</span><span lang="tr">Diller:</span></dt> <dd>Java, C</dd></dl>
       </div>
-      <div>
-        <h3>Pardus Pen</h3>
-        <p class="meta">C++ · Qt6 · <span lang="en">my commit is in the project</span><span lang="tr">projede commit'im var</span></p>
-        <p><span lang="en">The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer took my commit into the project and tweaked it a bit afterwards.</span><span lang="tr">Okullardaki akıllı tahtaların çizim aracı. Daire, dikdörtgen ve üçgen vardı ama elips yoktu, ben de kendi simgesi ve <code>Alt+A</code> kısayoluyla bir elips aracı ekledim. Projenin bakımcısı commit'imi projeye aldı, sonra üstünde biraz değişiklik yaptı.</span></p>
-        <a class="go" href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><span lang="en">See my commit</span><span lang="tr">Commit'ime bak</span> →</a>
-      </div>
-    </article>
-    <article class="project">
-      <div class="media slate">
-        <video id="spec" src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline aria-hidden="true"></video>
-        <button class="listen" id="listen" type="button" aria-pressed="false"><span lang="en">Listen</span><span lang="tr">Dinle</span></button>
-      </div>
-      <div>
-        <h3>Image2Spectrogram</h3>
-        <p class="meta">Python · NumPy · <span lang="en">command line</span><span lang="tr">komut satırı</span></p>
+      <div class="msg alt1">
+        <h2><span class="tag">Python</span><span class="tag">NumPy</span>Image2Spectrogram</h2>
         <p><span lang="en">Turns a picture into a <code>.wav</code> file. If you play it, it just sounds like weird beeps. Open it in a spectrogram view, like the one in Audacity, and the picture is there.</span><span lang="tr">Bir resmi <code>.wav</code> dosyasına çeviriyor. Dinleyince sadece garip bipler duyuyorsun. Audacity'deki gibi bir spektrogram görünümünde açınca resim ortaya çıkıyor.</span></p>
-        <a class="go" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener"><span lang="en">View on GitHub</span><span lang="tr">GitHub'da gör</span> →</a>
+        <fieldset class="att"><legend><span lang="en">Attached files</span><span lang="tr">Ekli dosyalar</span></legend><div class="player" style="background:#313443"><video id="spec" src="img/image2spectrogram.mp4" width="848" height="288" autoplay muted loop playsinline aria-hidden="true"></video><button class="btn listen" id="listen" type="button" aria-pressed="false"><span lang="en">Listen</span><span lang="tr">Dinle</span></button></div><p class="file">image2spectrogram.mp4 (139 KB)</p></fieldset>
+        <a class="btn" href="https://github.com/SirAtilotty/Image2Spectrogram" target="_blank" rel="noopener"><span lang="en">View on GitHub</span><span lang="tr">GitHub'da gör</span> »</a>
+        <p class="sig">__________________<br>₍^. .^₎Ⳋ</p>
       </div>
     </article>
-    <article class="project">
-      <div class="media shots" aria-hidden="true">
-        <img src="img/hypixel-1.png" alt="" width="293" height="129" loading="lazy">
-        <img src="img/hypixel-2.png" alt="" width="293" height="129" loading="lazy">
-        <img src="img/hypixel-3.png" alt="" width="264" height="321" loading="lazy">
+    <div class="bar dark" id="post2"><span>20-03-2026, 23:04</span><a href="#post2">#2</a></div>
+    <article class="post">
+      <div class="who alt2">
+        <a class="name" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">SirAtilotty</a>
+        <div><span lang="en">High school student</span><span lang="tr">Lise öğrencisi</span></div>
+        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="80" height="80" loading="lazy">
+        <dl><dt><span lang="en">Joined:</span><span lang="tr">Katılım:</span></dt> <dd><span lang="en">Oct 2025</span><span lang="tr">Ekim 2025</span></dd><dt><span lang="en">Location:</span><span lang="tr">Konum:</span></dt> <dd>Türkiye</dd><dt>OS:</dt> <dd>Arch Linux</dd><dt><span lang="en">Languages:</span><span lang="tr">Diller:</span></dt> <dd>Java, C</dd></dl>
       </div>
-      <div>
-        <h3>Hypixel Status</h3>
-        <p class="meta">Java · Hypixel API · <span lang="en">desktop app</span><span lang="tr">masaüstü uygulaması</span></p>
+      <div class="msg alt1">
+        <h2><span class="tag">Java</span><span class="tag">Hypixel API</span>Hypixel Status</h2>
         <p><span lang="en">Type a Minecraft username and it tells you if that player is online on Hypixel right now, and if they are, which game they're in and what rank they have.</span><span lang="tr">Bir Minecraft kullanıcı adı yazıyorsun, o oyuncunun şu an Hypixel'de olup olmadığını söylüyor. Oyundaysa hangi oyunda olduğunu ve rütbesini de gösteriyor.</span></p>
-        <a class="go" href="https://github.com/SirAtilotty/HypixelStatusChecker/releases" target="_blank" rel="noopener"><span lang="en">Download for Windows or Linux</span><span lang="tr">Windows veya Linux için indir</span> →</a>
+        <fieldset class="att"><legend><span lang="en">Attached files</span><span lang="tr">Ekli dosyalar</span></legend><div class="thumbs"><a href="img/hypixel-1.png" target="_blank"><img src="img/hypixel-1.png" alt="The window asking for a player name" width="293" height="129" loading="lazy"></a><a href="img/hypixel-2.png" target="_blank"><img src="img/hypixel-2.png" alt="The result for a player" width="293" height="129" loading="lazy"></a><a href="img/hypixel-3.png" target="_blank"><img src="img/hypixel-3.png" alt="Details of a player who is online" width="264" height="321" loading="lazy"></a></div></fieldset>
+        <a class="btn" href="https://github.com/SirAtilotty/HypixelStatusChecker/releases" target="_blank" rel="noopener"><span lang="en">Download for Windows or Linux</span><span lang="tr">Windows veya Linux için indir</span> »</a>
+        <p class="sig">__________________<br>₍^. .^₎Ⳋ</p>
       </div>
     </article>
-    <article class="project">
-      <div class="media navy fade" aria-hidden="true">
-        <img src="img/green-turkiye-map.webp" alt="" width="880" height="432" loading="lazy">
-        <img src="img/green-turkiye-menu.webp" alt="" width="623" height="524" loading="lazy">
+    <div class="bar dark" id="post3"><span>24-10-2026, 18:22</span><a href="#post3">#3</a></div>
+    <article class="post">
+      <div class="who alt2">
+        <a class="name" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">SirAtilotty</a>
+        <div><span lang="en">High school student</span><span lang="tr">Lise öğrencisi</span></div>
+        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="80" height="80" loading="lazy">
+        <dl><dt><span lang="en">Joined:</span><span lang="tr">Katılım:</span></dt> <dd><span lang="en">Oct 2025</span><span lang="tr">Ekim 2025</span></dd><dt><span lang="en">Location:</span><span lang="tr">Konum:</span></dt> <dd>Türkiye</dd><dt>OS:</dt> <dd>Arch Linux</dd><dt><span lang="en">Languages:</span><span lang="tr">Diller:</span></dt> <dd>Java, C</dd></dl>
       </div>
-      <div>
-        <h3>Green Türkiye</h3>
-        <p class="meta">TypeScript · React · <span lang="en">play in the browser</span><span lang="tr">tarayıcıda oynanıyor</span></p>
+      <div class="msg alt1">
+        <h2><span class="tag">C++</span><span class="tag">Qt6</span>Pardus Pen</h2>
+        <p><span lang="en">The drawing tool on the smart boards in Turkish schools. It had circles, rectangles and triangles, but no ellipse, so I added one, with its own icon and an <code>Alt+A</code> shortcut. The maintainer took my commit into the project and tweaked it a bit afterwards.</span><span lang="tr">Okullardaki akıllı tahtaların çizim aracı. Daire, dikdörtgen ve üçgen vardı ama elips yoktu, ben de kendi simgesi ve <code>Alt+A</code> kısayoluyla bir elips aracı ekledim. Projenin bakımcısı commit'imi projeye aldı, sonra üstünde biraz değişiklik yaptı.</span></p>
+        <fieldset class="att"><legend><span lang="en">Attached files</span><span lang="tr">Ekli dosyalar</span></legend><div class="player"><video src="img/pardus-pen.mp4" poster="img/pardus-pen-poster.webp" width="1022" height="600" autoplay muted loop playsinline aria-hidden="true"></video></div><p class="file">pardus-pen.mp4 (151 KB)</p></fieldset>
+        <a class="btn" href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener"><span lang="en">See my commit</span><span lang="tr">Commit'ime bak</span> »</a>
+        <p class="sig">__________________<br>₍^. .^₎Ⳋ</p>
+      </div>
+    </article>
+    <div class="bar dark" id="post4"><span>01-05-2026, 12:39</span><a href="#post4">#4</a></div>
+    <article class="post">
+      <div class="who alt2">
+        <a class="name" href="https://github.com/SirAtilotty" target="_blank" rel="noopener">SirAtilotty</a>
+        <div><span lang="en">High school student</span><span lang="tr">Lise öğrencisi</span></div>
+        <img src="https://avatars.githubusercontent.com/u/236013363?v=4" alt="" width="80" height="80" loading="lazy">
+        <dl><dt><span lang="en">Joined:</span><span lang="tr">Katılım:</span></dt> <dd><span lang="en">Oct 2025</span><span lang="tr">Ekim 2025</span></dd><dt><span lang="en">Location:</span><span lang="tr">Konum:</span></dt> <dd>Türkiye</dd><dt>OS:</dt> <dd>Arch Linux</dd><dt><span lang="en">Languages:</span><span lang="tr">Diller:</span></dt> <dd>Java, C</dd></dl>
+      </div>
+      <div class="msg alt1">
+        <h2><span class="tag">TypeScript</span><span class="tag">React</span>Green Türkiye</h2>
         <p><span lang="en">A strategy game about environmental problems, started by my friend ahmojunior. You pick a region and try to fix what's going wrong there. I helped build parts of it.</span><span lang="tr">Arkadaşım ahmojunior'ın başlattığı, çevre sorunları üzerine bir strateji oyunu. Bir bölge seçip oradaki sorunları çözmeye çalışıyorsun. Bazı kısımlarını yapmaya yardım ettim.</span></p>
-        <a class="go" href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener"><span lang="en">Play it</span><span lang="tr">Oyna</span> →</a>
+        <fieldset class="att"><legend><span lang="en">Attached files</span><span lang="tr">Ekli dosyalar</span></legend><div class="thumbs"><a href="img/green-turkiye-map.webp" target="_blank"><img src="img/green-turkiye-map.webp" alt="The map of Türkiye in the game" width="880" height="432" loading="lazy"></a><a href="img/green-turkiye-menu.webp" target="_blank"><img src="img/green-turkiye-menu.webp" alt="The game's main menu" width="623" height="524" loading="lazy"></a></div></fieldset>
+        <a class="btn" href="https://ahmojunior.github.io/green-turkiye/" target="_blank" rel="noopener"><span lang="en">Play it</span><span lang="tr">Oyna</span> »</a>
+        <p class="sig">__________________<br>₍^. .^₎Ⳋ</p>
       </div>
     </article>
   </section>
 
-  <section id="contributions">
-    <h2><span lang="en">Projects I've helped with</span><span lang="tr">Katkıda bulunduğum projeler</span></h2>
-    <ol class="log">
-      <li><span class="when"><time datetime="2026-12"><span lang="en">Dec 2026</span><span lang="tr">Aralık 2026</span></time> · <span lang="en">merged</span><span lang="tr">birleştirildi</span></span><a href="https://github.com/ahmojunior/green-turkiye/pull/4" target="_blank" rel="noopener">Green Türkiye</a>: <span lang="en">Two projects for every region, a letter at the end of each project, and life around finished projects on the map</span><span lang="tr">Her bölgeye iki proje, her projenin sonunda bir mektup ve haritada biten projelerin çevresinde canlılık</span></li>
-      <li><span class="when"><time datetime="2026-10"><span lang="en">Oct 2026</span><span lang="tr">Ekim 2026</span></time> · <span lang="en">waiting for review</span><span lang="tr">inceleme bekliyor</span></span><a href="https://github.com/archlinux/archinstall/pull/4852" target="_blank" rel="noopener">archinstall</a>: <span lang="en">Updated the Turkish translation of Arch Linux's installer</span><span lang="tr">Arch Linux kurulum aracının Türkçe çevirisini güncelledim</span></li>
-      <li><span class="when"><time datetime="2026-10"><span lang="en">Oct 2026</span><span lang="tr">Ekim 2026</span></time> · <span lang="en">in the project</span><span lang="tr">projede</span></span><a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener">Pardus Pen</a>: <span lang="en">Added the ellipse tool</span><span lang="tr">Elips aracını ekledim</span></li>
-      <li><span class="when"><time datetime="2026-06"><span lang="en">Jun 2026</span><span lang="tr">Haziran 2026</span></time> · <span lang="en">merged</span><span lang="tr">birleştirildi</span></span><a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener">Green Türkiye</a>: <span lang="en">Made projects cheaper and raised the spawn rate</span><span lang="tr">Projeleri ucuzlattım ve spawn oranını artırdım</span></li>
-    </ol>
+  <section class="box" id="contrib">
+    <div class="bar"><span><span lang="en">Projects I've helped with</span><span lang="tr">Katkıda bulunduğum projeler</span></span></div>
+    <table class="threads">
+      <thead><tr><th><span lang="en">Thread</span><span lang="tr">Konu</span></th><th style="text-align:right"><span lang="en">Date</span><span lang="tr">Tarih</span></th></tr></thead>
+      <tbody>
+        <tr class="alt1"><td><span class="px ok">[<span lang="en">Merged</span><span lang="tr">Birleştirildi</span>]</span> <a href="https://github.com/ahmojunior/green-turkiye/pull/4" target="_blank" rel="noopener">Green Türkiye</a><span class="desc"><span lang="en">Two projects for every region, a letter at the end of each project, and life around finished projects on the map</span><span lang="tr">Her bölgeye iki proje, her projenin sonunda bir mektup ve haritada biten projelerin çevresinde canlılık</span></span></td><td>02-12-2026</td></tr>
+        <tr class="alt2"><td><span class="px wait">[<span lang="en">Waiting for review</span><span lang="tr">İnceleme bekliyor</span>]</span> <a href="https://github.com/archlinux/archinstall/pull/4852" target="_blank" rel="noopener">archinstall</a><span class="desc"><span lang="en">Updated the Turkish translation of Arch Linux's installer</span><span lang="tr">Arch Linux kurulum aracının Türkçe çevirisini güncelledim</span></span></td><td>25-10-2026</td></tr>
+        <tr class="alt1"><td><span class="px in">[<span lang="en">In the project</span><span lang="tr">Projede</span>]</span> <a href="https://github.com/pardus/pardus-pen/commit/20864044a51e1eba3c60aad59e1cf8e0321cb4bd" target="_blank" rel="noopener">Pardus Pen</a><span class="desc"><span lang="en">Added the ellipse tool</span><span lang="tr">Elips aracını ekledim</span></span></td><td>24-10-2026</td></tr>
+        <tr class="alt2"><td><span class="px ok">[<span lang="en">Merged</span><span lang="tr">Birleştirildi</span>]</span> <a href="https://github.com/ahmojunior/green-turkiye/pull/1" target="_blank" rel="noopener">Green Türkiye</a><span class="desc"><span lang="en">Made projects cheaper and raised the spawn rate</span><span lang="tr">Projeleri ucuzlattım ve spawn oranını artırdım</span></span></td><td>12-06-2026</td></tr>
+      </tbody>
+    </table>
   </section>
-</main>
 
-<footer class="hello">
-  <div class="wrap">
-    <p><span lang="en">Want to say hi? Write to me:</span><span lang="tr">Selam vermek istersen yaz:</span></p>
-    <a class="mail" href="mailto:hi@siratilotty.dev">hi@siratilotty.dev</a>
-    <small>© <span id="yr"></span> Atilla İlhan</small>
-  </div>
-</footer>
+  <section class="box">
+    <div class="bar dark"><span><span lang="en">Who's online</span><span lang="tr">Kimler çevrimiçi</span></span></div>
+    <p class="online alt1"><span lang="en">Users viewing this page right now: 1 (1 guest, that's you)</span><span lang="tr">Bu sayfayı şu an görüntüleyenler: 1 (1 misafir, yani sen)</span></p>
+  </section>
+
+  <div class="foot"><span><span lang="en">All times are GMT +3.</span><span lang="tr">Tüm saatler GMT +3.</span> <span id="clock"></span></span><span><a href="mailto:hi@siratilotty.dev"><span lang="en">Contact</span><span lang="tr">İletişim</span></a> · <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">GitHub</a> · <a href="#"><span lang="en">Top</span><span lang="tr">Başa dön</span></a></span></div>
+  <p class="copy">© <span id="yr"></span> Atilla İlhan</p>
+  <div class="badges" aria-hidden="true"><span class="b1">ARCH<br>LINUX</span><span class="b2">JAVA<br>INSIDE</span><span class="b3">LEARNING<br>C</span><span class="b4">₍^. .^₎Ⳋ</span></div>
+</div>
 
 <script>
 {
   const root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("yr").textContent = new Date().getFullYear();
-  if (still) document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+  function setLang(l) {
+    root.lang = l; try { localStorage.setItem("atilla-lang", l); } catch (e) {} tick();
+  }
+  document.getElementById("tr").addEventListener("click", function () { setLang("tr"); });
+  document.getElementById("en").addEventListener("click", function () { setLang("en"); });
 
-  document.getElementById("lang").addEventListener("click", function () {
-    root.lang = root.lang === "tr" ? "en" : "tr";
-    try { localStorage.setItem("atilla-lang", root.lang); } catch (e) {}
-  });
+  /* the time in Türkiye, like the forum footer clock */
+  function tick() {
+    const t = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).format(new Date());
+    document.getElementById("clock").textContent = (root.lang === "tr" ? "Şu an saat " : "It's now ") + t + ".";
+    document.getElementById("now").textContent = (root.lang === "tr" ? "Saat: " : "Time: ") + t;
+  }
+  tick(); setInterval(tick, 30000);
 
   /* Image2Spectrogram: play the recording once with sound, then go back to the silent loop */
   const spec = document.getElementById("spec"), listen = document.getElementById("listen");
@@ -229,6 +288,69 @@
     spec.play();
   });
   spec.addEventListener("ended", quiet);
+
+  /* Latest activity: GitHub's public event list, kept for 10 minutes so visitors stay under GitHub's 60 requests an hour */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const both = (en, tr) => '<span lang="en">' + en + '</span><span lang="tr">' + tr + "</span>";
+  function ago(iso) {
+    const sec = (new Date(iso) - Date.now()) / 1000, a = Math.abs(sec);
+    const [v, unit] = a < 3600 ? [sec / 60, "minute"] : a < 86400 ? [sec / 3600, "hour"] : [sec / 86400, "day"];
+    const f = l => new Intl.RelativeTimeFormat(l, { numeric: "auto" }).format(Math.round(v), unit);
+    return both(f("en"), f("tr"));
+  }
+  async function events() {
+    try { const c = JSON.parse(localStorage.getItem("atilla-activity")); if (c && Date.now() - c.t < 600000) return c.rows; } catch (e) {}
+    const res = await fetch("https://api.github.com/users/SirAtilotty/events/public?per_page=100");
+    if (!res.ok) throw new Error("GitHub " + res.status);
+    const rows = [];
+    const list = (await res.json()).sort((a, b) => b.created_at.localeCompare(a.created_at)); // GitHub doesn't send them in time order
+    for (const e of list) {
+      const repo = e.repo.name, p = e.payload || {}, last = rows[rows.length - 1];
+      if (e.type === "PushEvent") {
+        if (last && last.kind === "push" && last.repo === repo) { last.n++; continue; } // one row for a run of pushes
+        rows.push({ kind: "push", repo, n: 1, sha: p.head, at: e.created_at });
+      } else if (e.type === "PullRequestEvent") {
+        const merged = p.action === "merged" || (p.action === "closed" && p.pull_request && p.pull_request.merged);
+        if (merged || p.action === "opened") rows.push({ kind: merged ? "merged" : "opened", repo, num: p.number, at: e.created_at });
+      } else if (e.type === "CreateEvent" && p.ref_type === "repository") {
+        rows.push({ kind: "repo", repo, at: e.created_at });
+      } else if (e.type === "ReleaseEvent" && p.action === "published") {
+        rows.push({ kind: "release", repo, tag: p.release.tag_name, url: p.release.html_url, at: e.created_at });
+      }
+      if (rows.length === 6) break;
+    }
+    await Promise.all(rows.filter(x => x.kind === "push").map(async x => { // the event list no longer carries commit messages
+      try { const c = await (await fetch("https://api.github.com/repos/" + x.repo + "/commits/" + x.sha)).json(); x.msg = c.commit.message.split("\n")[0]; } catch (e) {}
+    }));
+    const shown = rows.filter(x => !(x.msg && x.msg.startsWith("Merge pull request"))); // the merged PR row already says it
+    try { localStorage.setItem("atilla-activity", JSON.stringify({ t: Date.now(), rows: shown })); } catch (e) {}
+    return shown;
+  }
+  function row(x, i) {
+    const name = esc(x.repo.replace(/^SirAtilotty\//, "")), gh = "https://github.com/" + esc(x.repo);
+    let tag, text;
+    if (x.kind === "push") {
+      tag = '<span class="px push">[Commit]</span>';
+      text = '<a href="' + gh + "/commit/" + esc(x.sha) + '" target="_blank" rel="noopener">' + name + "</a>: " + (x.msg ? esc(x.msg) : both("pushed new commits", "yeni commit'ler gönderdi"))
+           + (x.n > 1 ? " " + both("(" + x.n + " pushes)", "(" + x.n + " push)") : "");
+    } else if (x.kind === "merged" || x.kind === "opened") {
+      tag = x.kind === "merged" ? '<span class="px ok">[' + both("Merged", "Birleştirildi") + "]</span>" : '<span class="px wait">[PR]</span>';
+      text = '<a href="' + gh + "/pull/" + esc(x.num) + '" target="_blank" rel="noopener">' + name + " #" + esc(x.num) + "</a> " + (x.kind === "merged" ? both("pull request merged", "pull request'i birleştirildi") : both("opened a pull request", "pull request açtı"));
+    } else if (x.kind === "repo") {
+      tag = '<span class="px new">[' + both("New repo", "Yeni repo") + "]</span>";
+      text = '<a href="' + gh + '" target="_blank" rel="noopener">' + name + "</a>";
+    } else {
+      tag = '<span class="px new">[' + both("Release", "Sürüm") + "]</span>";
+      text = '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + name + " " + esc(x.tag) + "</a>";
+    }
+    return '<tr class="' + (i % 2 ? "alt2" : "alt1") + '"><td>' + tag + " " + text + "</td><td>" + ago(x.at) + "</td></tr>";
+  }
+  const list = document.getElementById("activity");
+  events().then(rows => {
+    list.innerHTML = rows.length ? rows.map(row).join("") : '<tr class="alt1"><td>' + both("Nothing new lately.", "Son zamanlarda yeni bir şey yok.") + "</td><td></td></tr>";
+  }).catch(() => {
+    list.innerHTML = '<tr class="alt1"><td>' + both("Couldn't reach GitHub right now.", "Şu an GitHub'a ulaşılamadı.") + ' <a href="https://github.com/SirAtilotty" target="_blank" rel="noopener">github.com/SirAtilotty</a></td><td></td></tr>';
+  });
 }
 </script>
 </body>
